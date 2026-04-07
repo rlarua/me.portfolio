@@ -46,30 +46,30 @@ const ProjectCard = ({ project, isExpanded, onExpand }) => {
 
   return (
     <div 
-      className="group w-full max-w-full self-start"
+      className="group w-full max-w-full"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <Card 
-        className="bg-white border-slate-200 shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden min-h-[320px] md:min-h-[350px] cursor-pointer md:cursor-default flex flex-col"
+      <Card
+        className={`bg-white border-slate-200 shadow-sm hover:shadow-xl transition-all duration-500 ease-in-out overflow-hidden cursor-pointer md:cursor-default flex flex-col ${
+          isExpanded ? 'max-h-[800px]' : 'max-h-[350px]'
+        }`}
         onClick={handleCardClick}
       >
         <CardHeader className="p-7 md:p-9 pb-3">
           <div className="flex justify-between items-start mb-3">
             <div className="space-y-1">
-              <span className="text-sm font-medium text-sunset-gold uppercase tracking-wider">{project.client}</span>
+              <span className={`text-sm font-medium text-sunset-gold uppercase tracking-wider ${isExpanded ? '' : 'line-clamp-1'}`}>{project.client}</span>
               <h3 className="text-xl md:text-2xl font-semibold text-slate-900 leading-[1.4]">{project.title}</h3>
             </div>
           </div>
-          
-          <p className="text-slate-600 text-base leading-[1.7] line-clamp-3">
+
+          <p className={`text-slate-600 text-base leading-[1.7] ${isExpanded ? '' : 'line-clamp-2'}`}>
             {project.description}
           </p>
         </CardHeader>
 
-        <CardContent className={`px-7 md:px-9 pb-4 transition-[max-height,opacity] duration-500 ease-in-out ${
-          isExpanded ? 'max-h-[600px]' : 'max-h-[120px]'
-        } overflow-hidden`}>
+        <CardContent className="px-7 md:px-9 pb-4 flex-grow">
           <div className="flex flex-wrap gap-1.5 mb-3">
             {project.tags.map((tag, index) => (
               <Badge 
@@ -89,7 +89,7 @@ const ProjectCard = ({ project, isExpanded, onExpand }) => {
               <div className="flex gap-2 items-start mb-2">
                 <CheckCircle2 className="w-4 h-4 text-sunset-gold flex-shrink-0 mt-0.5" />
                 <p className={`text-sm text-slate-700 font-medium leading-relaxed ${
-                  isExpanded ? '' : 'line-clamp-2'
+                  isExpanded ? '' : 'line-clamp-1'
                 }`}>
                   {topResult}
                 </p>

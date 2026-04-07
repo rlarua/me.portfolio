@@ -75,6 +75,7 @@
       {
         "name": "Backend",
         "skills": [
+          "TypeScript",
           "C#",
           "Java",
           "Node.js",
@@ -82,6 +83,7 @@
           "PHP"
         ],
         "projects": [
+          "Anyma",
           "ISH Platform",
           "NIR Data Gathering",
           "설비지능화 Platform",
@@ -97,11 +99,13 @@
       {
         "name": "API",
         "skills": [
+          "Fastify",
           "ASP.NET Core",
           "WebAPI",
           "WCF"
         ],
         "projects": [
+          "Anyma",
           "ISH Platform",
           "설비지능화 Platform",
           "BAUBOX",
@@ -148,6 +152,7 @@
         "name": "DB",
         "skills": [
           "PostgreSQL",
+          "Prisma",
           "MySQL",
           "MariaDB",
           "Oracle",
@@ -156,6 +161,7 @@
           "InfluxDB"
         ],
         "projects": [
+          "Anyma",
           "ISH Platform",
           "NIR Data Gathering",
           "설비지능화 Platform",
@@ -207,6 +213,7 @@
           "Firebase"
         ],
         "projects": [
+          "Anyma",
           "레트로 카메라 서비스",
           "PrinShare",
           "B9",
@@ -220,6 +227,7 @@
           "Docker"
         ],
         "projects": [
+          "Anyma",
           "ISH Platform"
         ]
       },
