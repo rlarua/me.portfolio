@@ -4,6 +4,14 @@
         "milestone": "Enterprise AI & Platform",
         "projects": [
             {
+                "title": "AgentTeams",
+                "client": "AI 코딩 에이전트 오케스트레이션 플랫폼 (개인 프로젝트)",
+                "period": "2026.02~현재",
+                "desc": "AI 코딩 에이전트를 팀 단위로 운영하는 오케스트레이션 플랫폼 - Web 대시보드, REST API, CLI, Runner 4개 워크스페이스 모노레포 구성",
+                "tech": "TypeScript, Fastify, Next.js, React, PostgreSQL, Prisma, Cloudflare Pages, Railway",
+                "iconType": "Cpu"
+            },
+            {
                 "title": "커뮤니티 콘텐츠 플랫폼",
                 "client": "B2B SaaS 고객사 대상 커뮤니티 플랫폼",
                 "period": "2026.01~현재",

@@ -47,6 +47,7 @@
           "PHP"
         ],
         "projects": [
+          "AgentTeams",
           "ISH Platform",
           "PrinShare",
           "B9",
@@ -83,6 +84,7 @@
           "PHP"
         ],
         "projects": [
+          "AgentTeams",
           "Anyma",
           "ISH Platform",
           "NIR Data Gathering",
@@ -105,6 +107,7 @@
           "WCF"
         ],
         "projects": [
+          "AgentTeams",
           "Anyma",
           "ISH Platform",
           "설비지능화 Platform",
@@ -161,6 +164,7 @@
           "InfluxDB"
         ],
         "projects": [
+          "AgentTeams",
           "Anyma",
           "ISH Platform",
           "NIR Data Gathering",
@@ -210,9 +214,12 @@
         "skills": [
           "Azure",
           "AWS",
-          "Firebase"
+          "Firebase",
+          "Cloudflare Pages",
+          "Railway"
         ],
         "projects": [
+          "AgentTeams",
           "Anyma",
           "레트로 카메라 서비스",
           "PrinShare",
