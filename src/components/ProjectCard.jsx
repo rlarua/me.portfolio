@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
 import { Card, CardHeader, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
  * 주요 프로젝트를 카드 형태로 표시합니다.
  * 데스크톱에서는 호버 시, 모바일에서는 클릭 시 확장/축소됩니다.
  * 
- * @param {Object} project - 프로젝트 정보 (client, title, description, tags, keyResults, period)
+ * @param {Object} project - 프로젝트 정보 (client, title, description, tags, keyResults, period, siteUrl)
  * @param {boolean} isExpanded - 카드 확장 상태
  * @param {Function} onExpand - 확장 상태 변경 핸들러
  */
@@ -36,6 +36,10 @@ const ProjectCard = ({ project, isExpanded, onExpand }) => {
   const handleShowMoreClick = (e) => {
     e.stopPropagation();
     onExpand(!isExpanded);
+  };
+
+  const handleProjectLinkClick = (e) => {
+    e.stopPropagation();
   };
 
   const topResult = project.keyResults && project.keyResults.length > 0 ? project.keyResults[0] : null;
@@ -115,14 +119,29 @@ const ProjectCard = ({ project, isExpanded, onExpand }) => {
         <CardFooter className="px-7 md:px-9 pb-7 md:pb-9 pt-3 border-t border-slate-100">
           <div className="flex flex-wrap items-center justify-between gap-2 w-full">
             <span className="text-sm text-slate-700 font-bold">{project.period}</span>
-            {(remainingResults.length > 0 || hiddenTagCount > 0) && (
-              <span 
-                className="text-[11px] text-sunset-gold font-bold whitespace-nowrap cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-sunset-gold/40 bg-sunset-gold/10 hover:bg-sunset-gold/20 transition-colors"
-                onClick={handleShowMoreClick}
-              >
-                {isExpanded ? 'Collapse' : 'Expand'}
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              {project.siteUrl && (
+                <a
+                  href={project.siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} 사이트 열기`}
+                  className="text-[11px] text-slate-600 font-bold whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-slate-200 bg-white hover:border-sunset-gold/50 hover:text-sunset-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sunset-gold/40"
+                  onClick={handleProjectLinkClick}
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  Site
+                </a>
+              )}
+              {(remainingResults.length > 0 || hiddenTagCount > 0) && (
+                <span
+                  className="text-[11px] text-sunset-gold font-bold whitespace-nowrap cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-sunset-gold/40 bg-sunset-gold/10 hover:bg-sunset-gold/20 transition-colors"
+                  onClick={handleShowMoreClick}
+                >
+                  {isExpanded ? 'Collapse' : 'Expand'}
+                </span>
+              )}
+            </div>
           </div>
         </CardFooter>
       </Card>

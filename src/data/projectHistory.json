@@ -14,7 +14,7 @@
             {
                 "title": "커뮤니티 콘텐츠 플랫폼",
                 "client": "B2B SaaS 고객사 대상 커뮤니티 플랫폼",
-                "period": "2026.01~현재",
+                "period": "2026.01~2026.05",
                 "desc": "다양한 콘텐츠 타입, 퀘스트, 보상 시스템을 갖춘 커뮤니티 플랫폼 - Fastify v5 + Prisma v7 기반 API 서버, Next.js 어드민 패널, 풀스택 모노레포 구성",
                 "tech": "TypeScript, Fastify, Next.js, Prisma, PostgreSQL, AWS, Docker",
                 "iconType": "Layout"

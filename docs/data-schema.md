@@ -14,6 +14,7 @@
 | `title` | `string` | 프로젝트 제목 | |
 | `client` | `string` | 고객사 또는 소속 | |
 | `period` | `string` | 수행 기간 | 예: "2024.10 - 2025.03" |
+| `siteUrl` | `string` | 프로젝트 사이트 URL | 선택 필드. 있을 때 외부 링크 버튼 표시 |
 | `tags` | `string[]` | 기술 스택 태그 | 카드 상단에 표시됨 |
 | `description` | `string` | 프로젝트 요약 설명 | |
 | `category` | `string` | 필터링 카테고리 | `enterprise`, `mobile`, `ai` 중 하나 |
