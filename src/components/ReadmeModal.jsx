@@ -65,7 +65,7 @@ const ReadmeModal = ({ isOpen, onClose }) => {
                   h3: ({ ...props }) => <h3 className="text-xl font-bold text-slate-900 mt-8 mb-4 tracking-tight" {...props} />,
                   p: ({ ...props }) => <p className="text-slate-600 leading-relaxed mb-6" {...props} />,
                   blockquote: ({ ...props }) => (
-                    <blockquote className="border-l-4 border-blue-500 bg-blue-50/30 py-4 px-6 my-8 rounded-r-2xl italic text-slate-700" {...props} />
+                    <blockquote className="border border-blue-100 bg-blue-50/40 py-4 px-6 my-8 rounded-2xl italic text-blue-900" {...props} />
                   ),
                   code: ({ inline, ...props }) => (
                     inline
