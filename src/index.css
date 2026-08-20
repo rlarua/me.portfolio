@@ -52,6 +52,23 @@ h4,
   font-family: var(--font-inter);
 }
 
+/*
+  한국어 줄바꿈
+  - keep-all: 어절 중간(예: "시스템" → "시스"/"템")에서 끊기는 것을 막는다.
+  - break-word: 끊을 곳이 없는 긴 URL·코드 문자열이 넘쳐흐르는 것만 예외 허용.
+  - balance: 헤드라인의 마지막 줄에 단어 하나만 남는 것을 방지.
+  :where()로 특이도 0 — Tailwind 유틸리티(break-words 등)가 그대로 덮어쓴다.
+  표 셀(th/td)은 열 너비가 늘어날 수 있어 제외.
+*/
+:where(p, h1, h2, h3, h4, h5, h6, li, blockquote, dd, dt, figcaption) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
 /* 3D Flip Card Utilities */
 .perspective-1000 {
   perspective: 1000px;
