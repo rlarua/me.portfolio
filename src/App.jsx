@@ -735,49 +735,28 @@ const App = () => {
               </div>
             </div>
 
-            {/* 오른쪽: 하이라이트 박스 */}
+            {/* 오른쪽: 철학 인용 카드 */}
             {/*
-              경력 철학 및 통계를 강조하는 카드
-              - 그라데이션 블러 효과 (호버 시 강조)
-              - 배경에 Cpu 아이콘 워터마크
-              - 경력 년수 및 프로젝트 개수 통계 카드 2개
+              경력 철학을 전달하는 인용 카드
+              - 인용문이 H2와 크기·굵기로 경쟁하지 않도록 본문 위계로 조판
+              - hover 의존 글로우 대신 정적 림라이트 (터치 기기에서도 동일하게 보임)
             */}
-            <div className="relative group">
-              {/* 외곽 그라데이션 블러 효과 */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-sunset-gold to-tech-cyan rounded-[3rem] blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
-
+            <div className="relative">
               {/* 메인 카드 */}
               <div className="relative bg-slate-900/80 backdrop-blur-xl rounded-[2.5rem] p-10 md:p-14 border border-white/10 overflow-hidden">
-                {/* 배경 워터마크 아이콘 */}
-                <div className="absolute top-0 right-0 p-8 opacity-10">
-                  <Cpu className="w-32 h-32" />
-                </div>
+                {/* 상단 림라이트 */}
+                <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
 
-                <div className="relative space-y-12">
+                <div className="relative space-y-8">
                   {/* 섹션 라벨 */}
                   <div className="flex items-center gap-3 text-sm font-black text-sunset-gold tracking-widest uppercase">
                     <span className="w-8 h-px bg-sunset-gold"></span> EXPERIENCE FOCUS
                   </div>
 
                   {/* 철학 인용문 */}
-                  <div className="space-y-8">
-                    <p className="text-3xl md:text-4xl leading-[1.4] font-black text-white">
-                      "18년간 쌓아온 시스템 설계 경험과 AI 워크플로우를 결합해, 빠르면서도 신뢰할 수 있는 제품을 만듭니다."
-                    </p>
-                    <div className="w-16 h-1 bg-gradient-to-r from-sunset-gold to-tech-cyan rounded-full"></div>
-                  </div>
-
-                  {/* 통계 카드 2개 (경력 년수, 프로젝트 개수) */}
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="p-6 bg-white/5 rounded-xl border border-white/5">
-                      <div className="text-4xl font-black text-sunset-gold">18+</div>
-                      <div className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-wider">Years Exp.</div>
-                    </div>
-                    <div className="p-6 bg-white/5 rounded-xl border border-white/5">
-                      <div className="text-4xl font-black text-tech-cyan">{totalProjectCount}+</div>
-                      <div className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-wider">Projects</div>
-                    </div>
-                  </div>
+                  <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed text-slate-100">
+                    &ldquo;18년간 쌓아온 시스템 설계 경험과 AI 워크플로우를 결합해, 빠르면서도 신뢰할 수 있는 제품을 만듭니다.&rdquo;
+                  </blockquote>
                 </div>
               </div>
             </div>
