@@ -1,100 +1,86 @@
-# 🚀 Next-Gen Portfolio: Built with AI Workflow
+# me.portfolio
 
-> **18년 경력 엔지니어의 AI 도구 활용 실험**  
-> Antigravity IDE를 활용한 3일간의 개발 기록
+김명겸 — Full-Cycle Product Engineer 개인 포트폴리오 웹사이트.
 
----
-
-## 🔗 Quick Links
-
-* **Live Demo:** [justin-mk.me](https://justin-mk.me)
-* **GitHub Repository:** [rlarua/me.portfolio](https://github.com/rlarua/me.portfolio)
-* **Contact:** [rlarua@outlook.com](mailto:rlarua@outlook.com)
+**Live:** [justin-mk.me](https://justin-mk.me)
 
 ---
 
-## 📊 개발 성과 (AI-Human Collaboration)
+## Tech Stack
 
-| 프로젝트 유형 | 전통적 방식 | AI 협업 방식 | 효율성 개선 |
-| :--- | :--- | :--- | :--- |
-| **도구 학습 및 전략 수립** | 1주 | **1일(8시간)** | 85% ⬇️ |
-| **문서화 자동화 (9종)** | 2-3주 | **1일(8시간)** | 95% ⬇️ |
-| **프로덕션 웹사이트 2종** | 1-2주 | **1일(10시간)** | 85% ⬇️ |
-| **전체 프로젝트** | **3-4주** | **3일(26시간)** | **90% ⬇️** |
-
-> **💡 Note:** 이 사이트는 웹 퍼블리싱 비숙련자가 Antigravity IDE를 활용해 **1일 만에 완성**했습니다.  
-> AI가 코드의 95%를 생성했고, 저는 설계/검증/수정(5%)에 집중했습니다.
+| 분류 | 사용 기술 |
+| :--- | :--- |
+| **Framework** | React 19, Vite 7 |
+| **Styling** | Tailwind CSS 4 |
+| **UI** | shadcn/ui (Radix UI) |
+| **Animation** | Framer Motion |
+| **Icons** | Lucide React |
 
 ---
 
-## 🧠 Development Methodology
+## Getting Started
 
-### **Intent-Driven Coding & Agentic Workflow**
-
-단순 코드 생성이 아닌, 개발자의 **의도**(**Intent**)를 중심으로 Antigravity 에이전트들과 협업하는 방식을 채택했습니다.
-
-**주요 성과:**
-
-* 📋 신규 서비스 Pre-Dev Phase: 2-3주 → **1일** (95% 단축)
-* 🎨 프로덕션 웹사이트 2종: 1-2주 → **10시간** (85% 단축)
-* 🔧 시행착오를 통한 Best Practice 도출
-
-> **💡 상세 과정:** [3-Day Build Sprint 전체 문서 보기](https://github.com/rlarua/me.portfolio/blob/main/docs/3-day-build-sprint.md)
----
-
-## 🛠 Tech Stack & Tooling
-
-### **Frontend & Core**
-
-* **Framework:** React 19 (Latest), Vite
-
-* **Styling:** Tailwind CSS 4.0
-* **Animation:** Framer Motion
-* **Icons:** Lucide React
-
-### **AI Workflow Tools**
-
-| 단계 | 활용 도구 | 역할 |
-| :--- | :--- | :--- |
-| **IDE** | **Antigravity** | 에이전틱 워크플로우 기반 실시간 코드 구현 및 리팩토링 |
-| **Analysis** | **Gemini / Claude** | 18년 경력 데이터 구조화 및 도메인별 프로젝트 분류 |
-| **Research** | **Perplexity** | 최신 프레임워크 동향 및 베스트 프랙티스 조사 |
-
----
-
-## ✨ Key Features
-
-* 📱 **완전 반응형 디자인** - 모바일부터 데스크톱까지 최적화된 UX
-
-* 🎨 **모션 인터랙션** - Framer Motion을 활용한 감각적이고 부드러운 애니메이션
-* 🎯 **도메인 중심 구조** - Cross-Platform, AI/Data, Enterprise 영역별 전문성 강조
-* 🚀 **최적화된 성능** - Vite 기반의 초고속 로딩 및 가벼운 번들 사이즈
-
----
-
-## 📦 Getting Started
+Node.js 20 이상이 필요합니다.
 
 ```bash
 # 1. 레포지토리 클론
 git clone https://github.com/rlarua/me.portfolio.git
+cd me.portfolio
 
 # 2. 의존성 설치
 npm install
 
-# 3. 로컬 개발 서버 실행
+# 3. 개발 서버 실행
 npm run dev
 ```
 
-## 👨‍💻 Contact & Info
+개발 서버는 `http://localhost:5173` 에서 실행됩니다.
 
-**김명겸 | Full-Cycle Product Engineer**
+### Scripts
 
-* **Philosophy:** AI 기술을 도구 삼아 비즈니스 가치를 극대화하는 엔지니어링
-* **GitHub:** [@rlarua](https://github.com/rlarua)
-* **License:** MIT
+| 명령 | 설명 |
+| :--- | :--- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 프로덕션 빌드 (`dist/`) |
+| `npm run preview` | 빌드 결과물 로컬 확인 |
+| `npm run lint` | ESLint 검사 |
 
 ---
 
-<p align="center">
-  Built with ❤️ & ✨
-</p>
+## Project Structure
+
+```
+src/
+├── App.jsx              # 페이지 레이아웃 및 전체 섹션 구성
+├── main.jsx             # 엔트리 포인트
+├── index.css            # 전역 스타일 및 디자인 토큰
+├── components/          # 화면 구성 컴포넌트
+│   └── ui/              # shadcn/ui 기반 공통 컴포넌트
+├── data/                # 프로필·프로젝트·기술 스택 데이터 (JSON)
+└── lib/                 # 유틸리티
+```
+
+프로젝트 및 경력 데이터는 `src/data/` 의 JSON 파일에서 관리합니다. 데이터 구조는
+[docs/data-schema.md](docs/data-schema.md) 를 참고하세요.
+
+---
+
+## Documentation
+
+- [데이터 스키마](docs/data-schema.md)
+- [디자인 가이드](docs/디자인_가이드.md)
+
+---
+
+## Contact
+
+**김명겸 | Full-Cycle Product Engineer**
+
+- **GitHub:** [@rlarua](https://github.com/rlarua)
+- **Email:** [rlarua@outlook.com](mailto:rlarua@outlook.com)
+
+---
+
+## License
+
+MIT

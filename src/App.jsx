@@ -16,9 +16,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Menu,
-  X,
-  Heart,
-  Sparkles
+  X
 } from 'lucide-react';
 // 애니메이션 라이브러리 (Framer Motion)
 import { motion, AnimatePresence } from 'framer-motion';
@@ -28,7 +26,6 @@ import projectHistoryData from './data/projectHistory.json';
 import techStacksData from './data/techStacks.json';
 // 모달 및 UI 컴포넌트
 import TechStackModal from './components/TechStackModal';
-import ReadmeModal from './components/ReadmeModal';
 import HistoryCard from './components/HistoryCard';
 import ProjectCard from './components/ProjectCard';
 import TechStackItem from './components/TechStackItem';
@@ -46,7 +43,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
  * - 주요 프로젝트 섹션 (탭 필터링 및 카드 애니메이션)
  * - 프로젝트 이력 타임라인 (토글 가능한 전체 이력)
  * - 전문성 섹션 (엔지니어링 철학 및 하이라이트)
- * - 푸터 및 연락처 (소셜 링크 및 AI Workflow 배지)
+ * - 푸터 및 연락처 (소셜 링크)
  * 
  * 상태 관리:
  * - 모바일 메뉴, 프로젝트 필터, 모달 표시 등 UI 상태를 관리합니다.
@@ -72,10 +69,6 @@ const App = () => {
   // 전체 프로젝트 이력 타임라인 표시 여부
   // "전체 프로젝트 보기" 버튼으로 토글됩니다.
   const [isHistoryVisible, setIsHistoryVisible] = useState(false);
-
-  // 개발 스토리(README) 모달 열림/닫힘 상태
-  // "AI-Orchestrated" 배지 클릭 시 열립니다.
-  const [isReadmeOpen, setIsReadmeOpen] = useState(false);
 
   // --- 이펙트 (Effects) ---
 
@@ -320,7 +313,6 @@ const App = () => {
         메인 랜딩 섹션
         - 경력 년수 강조 (18+ YEARS)
         - 메인 타이틀 (FULL-CYCLE PRODUCT ENGINEER)
-        - AI-Orchestrated 배지 (클릭 시 README 모달)
         - 주요 성과 통계 카드 4개
         - Framer Motion 애니메이션 적용
       */}
@@ -361,23 +353,6 @@ const App = () => {
                   <h1 className="text-4xl md:text-5xl font-extrabold leading-[1.2] tracking-tight text-slate-900 uppercase">
                     FULL-CYCLE<br />PRODUCT ENGINEER
                   </h1>
-
-                  {/* AI-Orchestrated 배지: 클릭 시 README 모달 오픈 */}
-                  <motion.div
-                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#00E5FF] text-[#1A1A1A] font-bold rounded-full shadow-lg shadow-[#00E5FF]/20 cursor-pointer group transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_4px_15px_rgba(0,229,255,0.3)] ring-1 ring-transparent hover:ring-[#00E5FF]/60"
-                    onClick={() => setIsReadmeOpen(true)}
-                  >
-                    <div className="relative">
-                      <Sparkles className="w-3.5 h-3.5 text-[#1A1A1A] fill-[#1A1A1A]" />
-                      {/* 배경 애니메이션 효과 */}
-                      <motion.div
-                        className="absolute inset-0 bg-white rounded-full blur-sm -z-10 opacity-30"
-                        animate={{ opacity: [0.1, 0.4, 0.1], scale: [1, 1.4, 1] }}
-                        transition={{ repeat: Infinity, duration: 2 }}
-                      />
-                    </div>
-                    <span className="text-[10px] uppercase tracking-wider group-hover:underline group-hover:decoration-[1.5px] group-hover:underline-offset-4">AI Workflow</span>
-                  </motion.div>
                 </div>
               </motion.div>
             </HeroMotion>
@@ -771,8 +746,7 @@ const App = () => {
         연락처 및 소셜 링크 섹션
         - CTA 메시지 ("Let's build something great")
         - GitHub 및 이메일 링크 버튼
-        - 하단 카피라이트 및 AI Workflow 배지
-        - 클릭 시 README 모달 오픈
+        - 하단 카피라이트
       */}
       <footer id="contact" className="bg-white pt-32 pb-16 relative">
         <div className="max-w-4xl mx-auto px-4 relative z-10">
@@ -808,58 +782,16 @@ const App = () => {
               </a>
             </div>
 
-            {/* 하단 카피라이트 및 AI Workflow 배지 */}
+            {/* 하단 카피라이트 */}
             {/*
               푸터 하단 영역
               - 카피라이트 (© 2026 김명겸)
-              - "Built with ❤️ & ✨ AI Workflow" 배지 (클릭 시 README 모달)
               - 위치 정보 (South Korea)
-              - 하트 및 반짝이 아이콘 애니메이션
             */}
             <div className="pt-20 space-y-8">
               <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent w-full"></div>
               <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-sm font-bold uppercase tracking-widest">
                 <span>© 2026 {profile.name}</span>
-
-                {/* AI Workflow 배지 (클릭 시 README 모달 오픈) */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8 }}
-                  onClick={() => setIsReadmeOpen(true)}
-                  className="flex items-center gap-3 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors duration-300 cursor-pointer group"
-                >
-                  <span className="normal-case tracking-normal">Built with</span>
-
-                  {/* 하트 아이콘: 두근거리는 애니메이션 */}
-                  <motion.span
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                    className="text-red-500"
-                  >
-                    <Heart size={16} fill="currentColor" />
-                  </motion.span>
-
-                  <span className="normal-case tracking-normal">&</span>
-
-                  {/* 반짝이 아이콘: 회전 및 반짝임 애니메이션 */}
-                  <motion.span
-                    animate={{
-                      rotate: [0, 15, -15, 0],
-                      opacity: [1, 0.5, 1]
-                    }}
-                    transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-                    className="text-amber-400"
-                  >
-                    <Sparkles size={16} fill="currentColor" />
-                  </motion.span>
-
-                  <span className="ml-1 tracking-tight uppercase text-[10px] bg-slate-100 px-3 py-1 rounded-full border border-slate-200 text-slate-600 font-black group-hover:border-sunset-gold/30 group-hover:bg-sunset-gold/5 transition-colors">
-                    AI Workflow
-                  </span>
-                </motion.div>
-
                 <span>South Korea</span>
               </div>
             </div>
@@ -871,15 +803,10 @@ const App = () => {
           모달 컴포넌트 렌더링
           ======================================== */}
       {/*
-        페이지 최하단에 모달 컴포넌트들을 렌더링
-        - ReadmeModal: AI Workflow 개발 스토리 표시
+        페이지 최하단에 모달 컴포넌트를 렌더링
         - TechStackModal: 기술 스택 상세 정보 표시
-        
-        상태에 따라 조건부 렌더링:
-        - isReadmeOpen: README 모달 열림/닫힘
-        - selectedStack: 선택된 기술 스택 정보 (null이면 모달 닫힘)
+          (selectedStack이 null이면 닫힘)
       */}
-      <ReadmeModal isOpen={isReadmeOpen} onClose={() => setIsReadmeOpen(false)} />
       <TechStackModal
         isOpen={!!selectedStack}
         onClose={() => setSelectedStack(null)}
