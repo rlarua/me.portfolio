@@ -10,7 +10,7 @@ import React from 'react';
  */
 const TechStackItem = ({ subStack, onClick }) => {
   return (
-    <button onClick={onClick} className="cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-cyan rounded-full" type="button">
+    <button onClick={onClick} className="cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-gold rounded-full" type="button">
       <span className="inline-flex items-center gap-0.5 bg-slate-700/80 rounded-full 
                        hover:bg-slate-600 
                        transition-colors duration-200">
@@ -19,7 +19,7 @@ const TechStackItem = ({ subStack, onClick }) => {
           {subStack.name}
         </span>
         {/* 프로젝트 개수 배지 영역 - 반투명 브랜드 컬러 적용 */}
-        <span className="px-1.5 py-0.5 bg-tech-cyan/20 text-slate-200 text-xs font-semibold 
+        <span className="px-1.5 py-0.5 bg-sunset-gold/20 text-slate-200 text-xs font-semibold 
                          rounded-xl min-w-[18px] text-center mr-0.5">
           +{subStack.count}
         </span>

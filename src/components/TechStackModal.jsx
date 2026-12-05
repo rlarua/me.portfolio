@@ -23,7 +23,7 @@ import { Badge } from "@/components/ui/badge";
 const TechStackModal = ({ isOpen, onClose, stackName, skills, projects }) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md rounded-[2rem]">
+      <DialogContent closeLabel="Close" className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-bold text-slate-900">
             {stackName}

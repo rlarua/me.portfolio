@@ -1,55 +1,138 @@
 @import "tailwindcss";
 
+/* 테마는 <html data-theme="dark|light">로 전환한다. `dark:` 유틸리티도 같은 속성을 따른다. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  색상 원본 값. 다크가 기본이고 라이트는 data-theme="light"에서 덮어쓴다.
+  컴포넌트는 이 변수를 직접 쓰지 않고 아래 @theme의 시맨틱 유틸리티(bg-surface, text-ink …)를 쓴다.
+*/
+:root {
+  color-scheme: dark;
+  --surface: #0d0d0e;
+  --surface-raised: #161618;
+  --ink: #f5f5f2;
+  --muted: #a3a3a8;
+  --border: #2b2b2f;
+  --accent: #ff9f0a;
+  --accent-text: #ff9f0a;
+  --on-accent: #1a1000;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #fafaf7;
+  --surface-raised: #ffffff;
+  --ink: #141414;
+  --muted: #5a5a60;
+  --border: #deded9;
+  --accent: #ff9f0a;
+  /* 밝은 배경에서 골드 글자는 명암비가 2:1 수준이라, 글자에는 짙은 앰버를 쓴다. */
+  --accent-text: #9a4f00;
+  --on-accent: #1a1000;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+}
+
 @theme {
-  --font-inter: "Inter", -apple-system, system-ui, sans-serif;
-  --font-pretendard: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
 
-  --color-sunset-gold: #FF9F0A;
-  --color-tech-cyan: #00E5FF;
-  --color-charcoal-black: #1A1A1A;
+  /* 굵기는 네 단계만 쓴다. */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
-  /* shadcn/ui CSS variables */
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --radius: 0.5rem;
+  /* 타이포 스케일: 디스플레이 → 캡션 */
+  --text-display: clamp(2.5rem, 1.1rem + 6.2vw, 6.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.04em;
+  --text-title: clamp(2rem, 1.3rem + 3vw, 4rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.03em;
+  --text-subheading: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-subheading--line-height: 1.4;
+  --text-subheading--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.7;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.08em;
+  /* 섹션 번호와 성과 지표용 큰 숫자 */
+  --text-numeral: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --text-numeral--line-height: 1;
+  --text-numeral--letter-spacing: -0.04em;
+
+  /* 라운딩은 12px 하나만 쓴다(원형은 rounded-full). */
+  --radius-box: 0.75rem;
+
+  /* 페이지 폭과 섹션 간격 */
+  --container-page: 76rem;
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3rem);
+  --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
+
+  /* 모션: transform과 opacity만 움직인다. */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 0.25s var(--ease-editorial) both;
+  --animate-rise-in: rise-in 0.35s var(--ease-editorial) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
 }
 
-html,
-body {
-  overflow-x: hidden;
-  max-width: 100vw;
+html {
+  scroll-behavior: smooth;
+  /* 고정 헤더가 앵커 대상을 가리지 않도록 한다. */
+  scroll-padding-top: 5rem;
 }
 
 body {
-  font-family: var(--font-pretendard);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  background-color: var(--surface);
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: var(--color-charcoal-black);
+  overflow-x: clip;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-inter {
-  font-family: var(--font-inter);
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 키보드 포커스 표시는 전역에서 한 가지 모양으로 통일한다. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 /*
@@ -69,7 +152,35 @@ h4,
   text-wrap: balance;
 }
 
-/* 3D Flip Card Utilities */
+/* 숫자 폭을 고정해 카운트업·목록 번호가 흔들리지 않게 한다. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 움직임 줄이기 설정에서는 전환·등장 애니메이션을 사실상 끈다. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+  레거시 호환 — 리뉴얼 전 화면(App.jsx와 기존 컴포넌트)이 쓰는 토큰과 유틸리티.
+  새 코드에서는 쓰지 않는다. 기존 컴포넌트를 모두 교체하면 이 블록을 삭제한다.
+*/
+@theme {
+  --color-sunset-gold: #ff9f0a;
+  --color-charcoal-black: #1a1a1a;
+}
+
 .perspective-1000 {
   perspective: 1000px;
 }
@@ -80,25 +191,4 @@ h4,
 
 .backface-hidden {
   backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
-}
-
-.rotate-x-180 {
-  transform: rotateX(180deg);
-}
-
-/* Hide scrollbar but keep scroll functionality */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-  /* Chrome, Safari and Opera */
 }

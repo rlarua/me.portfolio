@@ -257,7 +257,7 @@ const App = () => {
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className="text-sm font-medium text-slate-600 hover:text-sunset-gold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-cyan rounded"
+                  className="text-sm font-medium text-slate-600 hover:text-sunset-gold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-gold rounded"
                 >
                   {item}
                 </a>
@@ -266,7 +266,7 @@ const App = () => {
 
             {/* 모바일 네비게이션 토글 버튼 (md 미만에서만 표시) */}
             <button
-              className="md:hidden p-2 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-cyan"
+              className="md:hidden p-2 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-gold"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -424,7 +424,7 @@ const App = () => {
               <div key={idx} className="p-8 bg-slate-800/50 rounded-xl border border-slate-700">
 
                 {/* 카테고리 아이콘 */}
-                <div className="w-12 h-12 bg-tech-cyan/10 rounded-xl flex items-center justify-center text-tech-cyan mb-6">
+                <div className="w-12 h-12 bg-sunset-gold/10 rounded-xl flex items-center justify-center text-sunset-gold mb-6">
                   {stack.icon}
                 </div>
 
@@ -586,7 +586,7 @@ const App = () => {
           >
             {/* 추상적 배경 장식 (블러 처리된 그라데이션 원) */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-sunset-gold/5 blur-[120px] rounded-full"></div>
-            <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-tech-cyan/5 blur-[120px] rounded-full"></div>
+            <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-sunset-gold/5 blur-[120px] rounded-full"></div>
 
             <div className="max-w-6xl mx-auto relative z-10">
 
@@ -599,7 +599,7 @@ const App = () => {
 
               <div className="relative">
                 {/* 중앙 수직 타임라인 (그라데이션 라인) */}
-                <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sunset-gold/50 via-slate-200 to-tech-cyan/50 hidden sm:block"></div>
+                <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-sunset-gold/50 via-slate-200 to-sunset-gold/50 hidden sm:block"></div>
 
                 {/* Phase별 프로젝트 목록 */}
                 {projectHistory.map((phase, phaseIdx) => (

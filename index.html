@@ -15,11 +15,21 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
-    rel="stylesheet">
+  <!-- 테마를 첫 페인트 전에 적용한다. 저장값이 없으면 다크. 키는 src/lib/theme.ts와 같다. -->
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (e) { /* 저장소를 쓸 수 없으면 기본값 사용 */ }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <!-- Pretendard 가변 폰트(필요한 글자 묶음만 내려받는 dynamic subset, font-display: swap 포함) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <title>김명겸 포트폴리오</title>
 </head>
 
