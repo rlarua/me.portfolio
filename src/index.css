@@ -86,7 +86,8 @@
   /* 페이지 폭과 섹션 간격 */
   --container-page: 76rem;
   --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3rem);
-  --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
+  /* 섹션 위아래에 각각 들어가므로, 섹션이 만나는 곳의 간격은 이 값의 두 배(80 → 160px)다. */
+  --spacing-section: clamp(2.5rem, 1.5rem + 4vw, 5rem);
 
   /* 모션: transform과 opacity만 움직인다. */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
