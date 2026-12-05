@@ -104,8 +104,6 @@
 | :--- | :--- | :--- |
 | `skills.title`, `skills.description` | `string` | 기술 스택 섹션 제목·설명 |
 | `projects.title`, `projects.description` | `string` | 주요 프로젝트 섹션 제목·설명 |
-| `history.prompt` | `string` | 전체 이력 버튼 위 안내 문구 |
-| `history.showLabel`, `history.hideLabel` | `string` | 전체 이력 버튼 문구. 펼치기 문구 뒤에는 프로젝트 건수가 자동으로 붙음 |
 | `history.title`, `history.description` | `string` | 전체 이력 섹션 제목·설명 |
 
 ### `categories[]`

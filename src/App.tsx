@@ -5,10 +5,12 @@ import SiteFooter from '@/components/layout/SiteFooter'
 import SiteHeader from '@/components/layout/SiteHeader'
 import ContactSection from '@/components/sections/ContactSection'
 import HeroSection from '@/components/sections/HeroSection'
-import LegacySections from '@/components/sections/LegacySections.jsx'
+import HistorySection from '@/components/sections/HistorySection'
 import PhilosophySection from '@/components/sections/PhilosophySection'
 import ProjectsSection from '@/components/sections/ProjectsSection'
+import TechStackSection from '@/components/sections/TechStackSection'
 import { useLanguage } from '@/lib/i18n'
+import type { HistoryRef } from '@/lib/types'
 
 const MAIN_ID = 'main'
 
@@ -25,6 +27,12 @@ const App = () => {
     setOpenProjectId(projectId)
   }, [])
 
+  // 스택 섹션에서 이력 항목으로 이동할 때 쓴다.
+  const [historyFocus, setHistoryFocus] = useState<{ ref: HistoryRef | null; token: number }>({ ref: null, token: 0 })
+  const handleGoToHistory = useCallback((ref: HistoryRef) => {
+    setHistoryFocus((previous) => ({ ref, token: previous.token + 1 }))
+  }, [])
+
   return (
     <>
       <a
@@ -36,9 +44,10 @@ const App = () => {
       <SiteHeader />
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
         <HeroSection />
-        <LegacySections part="skills" />
+        <TechStackSection index={1} onOpenProject={handleOpenProject} onGoToHistory={handleGoToHistory} />
         <ProjectsSection index={2} onOpenProject={handleOpenProject} />
-        <LegacySections part="history" />
+        {/* key가 바뀌면 이력 섹션이 필터 초기 상태로 다시 그려져, 이동할 항목이 반드시 보인다. */}
+        <HistorySection key={historyFocus.token} index={3} focusRef={historyFocus.ref} />
         <PhilosophySection index={4} />
         <ContactSection />
       </main>

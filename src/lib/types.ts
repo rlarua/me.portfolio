@@ -81,7 +81,7 @@ export interface ProfileData {
   sections: {
     skills: SectionCopy
     projects: SectionCopy
-    history: SectionCopy & { prompt: string; showLabel: string; hideLabel: string }
+    history: SectionCopy
   }
   categories: { value: ProjectFilter; label: string }[]
   philosophy: {

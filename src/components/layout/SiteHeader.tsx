@@ -22,7 +22,7 @@ const SiteHeader = () => {
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null)
 
   const navItems = navigation.map((label) => ({ label, id: label.toLowerCase() }))
-  const activeSectionId = useActiveSection(navItems.map((item) => item.id))
+  const activeSectionId = useActiveSection()
 
   // 메뉴를 열면 첫 링크로 포커스를 옮기고, ESC로 닫으면 메뉴 버튼으로 되돌린다.
   useEffect(() => {

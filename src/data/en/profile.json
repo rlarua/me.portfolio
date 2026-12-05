@@ -52,9 +52,6 @@
       "description": "Selected projects that solved real business problems."
     },
     "history": {
-      "prompt": "Want to see more projects?",
-      "showLabel": "View all projects",
-      "hideLabel": "Hide full history",
       "title": "Complete Project History",
       "description": "The full project history from 2006 to the present, in chronological order."
     }

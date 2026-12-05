@@ -113,14 +113,9 @@ if (!Array.isArray(stats) || stats.length !== 4) errors.push('profile.json stats
   requireText(stat, ['label', 'value', 'desc'], `profile.json stats[${index}]`)
 })
 requireTextList(profileData, ['navigation'], 'profile.json')
-for (const key of ['skills', 'projects']) {
+for (const key of ['skills', 'projects', 'history']) {
   requireText(sections?.[key], ['title', 'description'], `profile.json sections.${key}`)
 }
-requireText(
-  sections?.history,
-  ['prompt', 'showLabel', 'hideLabel', 'title', 'description'],
-  'profile.json sections.history',
-)
 const categoryValues = (Array.isArray(categories) ? categories : []).map((category) => category.value)
 ;(Array.isArray(categories) ? categories : []).forEach((category, index) => {
   requireText(category, ['value', 'label'], `profile.json categories[${index}]`)

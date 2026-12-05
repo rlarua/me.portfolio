@@ -52,9 +52,6 @@
       "description": "실제 비즈니스 문제를 해결한 주요 프로젝트 사례들입니다."
     },
     "history": {
-      "prompt": "더 많은 프로젝트가 궁금하신가요?",
-      "showLabel": "전체 프로젝트 보기",
-      "hideLabel": "전체 이력 숨기기",
       "title": "Complete Project History",
       "description": "2006년부터 현재까지의 전체 프로젝트 이력을 연대순으로 정리했습니다."
     }
