@@ -1,0 +1,97 @@
+# 리뉴얼 전 베이스라인
+
+포트폴리오 전면 리뉴얼을 시작하기 전의 상태를 기록한 문서입니다. 리뉴얼 후 같은 조건으로 다시 측정해 비교합니다.
+
+## 측정 조건
+
+| 항목 | 값 |
+| :--- | :--- |
+| 측정일 | 2026-12-05 |
+| 기준 커밋 | `76b4738` (`main`) |
+| 대상 | `npm run build` 결과물을 `npm run preview`로 띄운 `http://localhost:4173/` |
+| 브라우저 | Google Chrome 158 (Chrome DevTools MCP로 제어) |
+| Node / npm | v26.13.0 / 11.20.0 |
+| 네트워크·CPU 스로틀링 | 없음 (로컬 측정) |
+
+## 스크린샷
+
+| 파일 | 뷰포트 | 전체 페이지 높이 |
+| :--- | :--- | :--- |
+| `desktop-1280.png` | 1280 × 800, DPR 1 | 4,813px |
+| `mobile-375.png` | 375 × 812, DPR 1, 모바일·터치 에뮬레이션 | 8,365px |
+
+- 스크롤 진입 애니메이션이 끝난 상태를 담기 위해 페이지 끝까지 한 번 스크롤한 뒤 촬영했습니다.
+- 두 뷰포트 모두 가로 스크롤이 없었고 콘솔 오류·경고는 0건이었습니다.
+
+## Lighthouse
+
+| 범주 | 모바일 | 데스크톱 |
+| :--- | :---: | :---: |
+| Performance | 미측정 | 미측정 |
+| Accessibility | 87 | 87 |
+| Best Practices | 100 | 100 |
+| SEO | 82 | 82 |
+
+**Performance 점수는 측정하지 못했습니다.** 사용한 Chrome DevTools MCP의 Lighthouse 감사는 Performance 범주를 제공하지 않고, Lighthouse CLI(`npx lighthouse`) 실행은 세션 권한에서 거부되었습니다. 대신 같은 도구의 성능 트레이스로 아래 지표를 기록했습니다.
+
+| 지표 (스로틀링 없음, 캐시 무시 새로고침) | 모바일 375px | 데스크톱 1280px |
+| :--- | :---: | :---: |
+| LCP | 1,466ms | 1,033ms |
+| LCP 중 TTFB | 1ms | 1ms |
+| LCP 중 렌더 지연 | 1,465ms | 1,032ms |
+| CLS | 0.00 | 0.00 |
+| 렌더 차단 리소스 제거 시 예상 절감 | 238ms | 242ms |
+
+LCP의 거의 전부가 렌더 지연입니다. 네트워크가 아니라 스크립트 실행과 진입 애니메이션이 첫 화면 표시를 늦추고 있다는 뜻입니다.
+
+### 실패한 감사 항목 (모바일·데스크톱 동일)
+
+접근성
+
+- `color-contrast` — 32개 요소. 밝은 배경 위 Sunset Gold(`#ff9f0a`) 글자의 명암비가 1.96~2.05:1, 비활성 탭 글자가 4.34:1
+- `aria-valid-attr-value` — 탭 트리거의 `aria-controls`가 존재하지 않는 패널 id를 가리킴
+- `heading-order` — 제목 단계가 건너뜀 (`h4` "계획과 조율")
+- `label-content-name-mismatch` — "Site" 링크의 `aria-label`에 보이는 글자가 포함되지 않음
+- `landmark-one-main` — `main` 랜드마크 없음
+
+SEO
+
+- `meta-description` — 메타 설명 없음
+- `robots-txt` — `robots.txt`가 없어 SPA 폴백 HTML이 응답됨
+
+참고
+
+- `<html lang="en">`으로 선언되어 있으나 본문은 한국어입니다.
+- 이 버전의 Lighthouse가 함께 보고하는 Agentic Browsing 범주는 25점이었습니다. 리뉴얼 목표에는 포함하지 않습니다.
+
+## 빌드 산출물
+
+`npm run build` — 성공 (종료 코드 0, 947ms, 2,168개 모듈)
+
+| 파일 | 크기 | gzip |
+| :--- | ---: | ---: |
+| `dist/index.html` | 1.13 kB | 0.64 kB |
+| `dist/assets/index-*.css` | 52.36 kB | 8.70 kB |
+| `dist/assets/index-*.js` | 429.97 kB | 138.39 kB |
+
+## Lint
+
+`npm run lint` — 실패 (종료 코드 1, 오류 162건, 경고 0건)
+
+오류는 전부 저장소에 추적되지 않는 에이전트 도구 스크립트에서 나왔고, `src/` 아래 오류는 0건입니다.
+
+| 파일 | 오류 수 |
+| :--- | ---: |
+| `.claude/skills/impeccable/scripts/detector/detect-antipatterns-browser.js` | 41 |
+| `.cursor/skills/impeccable/scripts/detector/detect-antipatterns-browser.js` | 41 |
+| `.claude/skills/impeccable/scripts/live-browser.js` | 30 |
+| `.cursor/skills/impeccable/scripts/live-browser.js` | 30 |
+| `.claude/skills/impeccable/scripts/modern-screenshot.umd.js` | 10 |
+| `.cursor/skills/impeccable/scripts/modern-screenshot.umd.js` | 10 |
+
+`eslint.config.js`의 전역 무시 목록이 `dist`뿐이라 `.claude/`, `.cursor/`가 검사 대상에 들어갑니다. 이 162건은 리뉴얼 이전부터 있던 실패이며, 이후 단계에서 생기는 lint 오류와 구분해야 합니다.
+
+## 현행 구조 메모
+
+- 섹션 앵커: 렌더된 DOM에 `#about`, `#skills`, `#projects`, `#contact`가 모두 존재합니다.
+- 페이지 구성 순서: 헤더 → Hero(지표 4개) → Technology Stack → Featured Projects(탭 4개, 카드 10개) → 전체 프로젝트 보기 → Engineering Philosophy → Contact → 푸터
