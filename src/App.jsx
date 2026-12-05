@@ -24,6 +24,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import projectsData from './data/projects.json';
 import projectHistoryData from './data/projectHistory.json';
 import techStacksData from './data/techStacks.json';
+import profileData from './data/profile.json';
 // 모달 및 UI 컴포넌트
 import TechStackModal from './components/TechStackModal';
 import HistoryCard from './components/HistoryCard';
@@ -97,12 +98,7 @@ const App = () => {
    * - motto: 핵심 가치 메시지
    * - description: 경력 요약
    */
-  const profile = {
-    name: "김명겸",
-    title: "Full-Cycle Product Engineer",
-    motto: "AI-Native Workflow로 제품을 완성합니다.",
-    description: "18년간 기획부터 개발, 배포, 운영까지 제품의 전체 수명주기를 책임지며 복잡한 시스템을 역할 단위로 분해하고 조율해왔습니다. 현재는 AI를 활용한 워크플로우 설계에 집중하고 있습니다.",
-  };
+  const { profile, navigation, sections, categories, philosophy, contact } = profileData;
 
   /**
    * 주요 성과 통계 데이터
@@ -110,12 +106,7 @@ const App = () => {
    * 히어로 섹션에 4개의 통계 카드로 표시됩니다.
    * 각 항목은 label(제목), value(수치), desc(설명)로 구성됩니다.
    */
-  const stats = [
-    { label: "서비스 가용성", value: "99.9%", desc: "고가용성(HA) 아키텍처 설계" },
-    { label: "플랫폼 구축", value: "3개월+", desc: "기술 스택 설계부터 MVP 출시까지" },
-    { label: "데이터 처리 최적화", value: "400만+", desc: "대규모 실시간 데이터 스트리밍 설계" },
-    { label: "AI 정확도", value: "99.2%", desc: "딥러닝 기반 이미지 분석 및 패턴 인식" },
-  ];
+  const stats = profileData.stats;
 
   /**
    * 아이콘 매핑 유틸리티 함수
@@ -202,12 +193,7 @@ const App = () => {
    * 
    * 탭 value를 실제 표시될 레이블로 변환합니다.
    */
-  const tabLabels = {
-    all: 'ALL',
-    enterprise: 'Enterprise',
-    mobile: 'Cross Platform',
-    ai: 'AI & Data'
-  };
+  const tabLabels = Object.fromEntries(categories.map(({ value, label }) => [value, label]));
 
   /**
    * 프로젝트 이력 데이터 변환
@@ -251,7 +237,7 @@ const App = () => {
             <div className="flex items-center gap-3 cursor-default">
               {/* 로고 아바타 - 이니셜 "M" 표시 */}
               <div className="w-10 h-10 bg-charcoal-black rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md">
-                M
+                {profile.initial}
               </div>
 
               {/* 이름 및 직함 */}
@@ -267,7 +253,7 @@ const App = () => {
 
             {/* 데스크톱 네비게이션 메뉴 (md 이상에서만 표시) */}
             <div className="hidden md:flex items-center gap-8">
-              {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
+              {navigation.map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
@@ -292,7 +278,7 @@ const App = () => {
         {/* 모바일 드롭다운 메뉴 (isMenuOpen이 true일 때만 표시) */}
         {isMenuOpen && (
           <div className="md:hidden bg-white border-b border-slate-200 p-4 space-y-4">
-            {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
+            {navigation.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
@@ -335,10 +321,10 @@ const App = () => {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <div className="number text-[4rem] md:text-[5rem] font-bold leading-none text-sunset-gold">
-                  18+
+                  {profile.experience.value}
                 </div>
                 <div className="label text-sm font-medium tracking-[0.1em] text-slate-600 -mt-2 uppercase">
-                  YEARS
+                  {profile.experience.label}
                 </div>
               </motion.div>
 
@@ -351,7 +337,7 @@ const App = () => {
               >
                 <div className="flex flex-col items-center gap-3">
                   <h1 className="text-4xl md:text-5xl font-extrabold leading-[1.2] tracking-tight text-slate-900 uppercase">
-                    FULL-CYCLE<br />PRODUCT ENGINEER
+                    {profile.headline[0]}<br />{profile.headline[1]}
                   </h1>
                 </div>
               </motion.div>
@@ -428,8 +414,8 @@ const App = () => {
 
           {/* 섹션 헤더 */}
           <div className="text-center mb-16 space-y-4">
-            <h2 className="text-4xl md:text-5xl font-bold leading-[1.3]">Technology Stack</h2>
-            <p className="text-slate-400">하드웨어 제어부터 분산 서버, AI 파이프라인까지의 통합 역량</p>
+            <h2 className="text-4xl md:text-5xl font-bold leading-[1.3]">{sections.skills.title}</h2>
+            <p className="text-slate-400">{sections.skills.description}</p>
           </div>
 
           {/* 기술 스택 카테고리 그리드 (모바일 1열, 태블릿 2열, 데스크톱 4열) */}
@@ -484,9 +470,9 @@ const App = () => {
           {/* 섹션 헤더 및 필터 탭 */}
           <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6">
             <div className="space-y-4">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-[1.3]">Featured Projects</h2>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-[1.3]">{sections.projects.title}</h2>
               <p className="text-slate-600">
-                실제 비즈니스 문제를 해결한 주요 프로젝트 사례들입니다.
+                {sections.projects.description}
               </p>
             </div>
 
@@ -497,7 +483,7 @@ const App = () => {
               setExpandedProjectId(null);
             }}>
               <TabsList className="bg-slate-100 p-1 rounded-xl h-auto">
-                {['all', 'enterprise', 'mobile', 'ai'].map(tab => (
+                {categories.map(({ value: tab }) => (
                   <TabsTrigger
                     key={tab}
                     value={tab}
@@ -559,7 +545,7 @@ const App = () => {
       */}
       <div className="py-16 px-4 bg-gradient-to-b from-slate-50 to-white flex flex-col items-center gap-4">
         <div className="text-center space-y-2 mb-2">
-          <p className="text-sm text-slate-500 font-medium">더 많은 프로젝트가 궁금하신가요?</p>
+          <p className="text-sm text-slate-500 font-medium">{sections.history.prompt}</p>
         </div>
 
         {/* 토글 버튼 */}
@@ -569,7 +555,7 @@ const App = () => {
           aria-expanded={isHistoryVisible}
         >
           <span className="text-lg font-bold text-white">
-            {isHistoryVisible ? '전체 이력 숨기기' : `전체 프로젝트 보기 (${totalProjectCount}+)`}
+            {isHistoryVisible ? sections.history.hideLabel : `${sections.history.showLabel} (${totalProjectCount}+)`}
           </span>
           <ChevronRight className={`w-5 h-5 text-white transition-transform duration-400 ease-in-out ${isHistoryVisible ? 'rotate-90' : 'rotate-0'
             }`} />
@@ -606,9 +592,9 @@ const App = () => {
 
               {/* 섹션 헤더 */}
               <div className="text-center mb-20 space-y-4">
-                <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.3]">Complete Project History</h2>
+                <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.3]">{sections.history.title}</h2>
                 <div className="w-20 h-1.5 bg-sunset-gold mx-auto rounded-full"></div>
-                <p className="text-slate-600 text-lg max-w-2xl mx-auto">2007년부터 현재까지의 전체 프로젝트 이력을 연대순으로 정리했습니다.</p>
+                <p className="text-slate-600 text-lg max-w-2xl mx-auto">{sections.history.description}</p>
               </div>
 
               <div className="relative">
@@ -677,23 +663,27 @@ const App = () => {
             <div className="space-y-10">
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-sunset-gold text-xs font-bold tracking-widest uppercase">
-                  <Zap className="w-3.5 h-3.5 fill-sunset-gold/20" /> Engineering Philosophy
+                  <Zap className="w-3.5 h-3.5 fill-sunset-gold/20" /> {philosophy.label}
                 </div>
                 <h2 className="text-4xl md:text-5xl font-black leading-[1.2] tracking-tight">
-                  AI-Native Workflow
+                  {philosophy.title}
                 </h2>
                 <p className="text-lg md:text-xl text-slate-300 leading-relaxed">
-                  기획부터 운영까지 연결하는 워크플로우를 설계합니다.<br />
-                  속도보다 <span className="text-sunset-gold font-bold">일관성과 품질</span>을 우선합니다.
+                  {philosophy.lead.map((line, lineIdx) => (
+                    <React.Fragment key={lineIdx}>
+                      {lineIdx > 0 && <br />}
+                      {line.map((segment, segmentIdx) => (
+                        segment.highlight
+                          ? <span key={segmentIdx} className="text-sunset-gold font-bold">{segment.text}</span>
+                          : <React.Fragment key={segmentIdx}>{segment.text}</React.Fragment>
+                      ))}
+                    </React.Fragment>
+                  ))}
                 </p>
               </div>
 
               <div className="space-y-5">
-                {[
-                  { title: "계획과 조율", desc: "작업계획서 기반으로 에이전트를 분업·조율해 일관된 실행 흐름을 만듭니다." },
-                  { title: "품질과 검증", desc: "테스트/리뷰/체크리스트로 AI 출력물을 검증해 신뢰 가능한 결과만 반영합니다." },
-                  { title: "문서화와 추적", desc: "결정과 변경 이력을 문서화해 재현 가능한 개발 프로세스를 유지합니다." },
-                ].map((item, i) => (
+                {philosophy.principles.map((item, i) => (
                   <div
                     key={i}
                     className="flex gap-4"
@@ -725,12 +715,12 @@ const App = () => {
                 <div className="relative space-y-8">
                   {/* 섹션 라벨 */}
                   <div className="flex items-center gap-3 text-sm font-black text-sunset-gold tracking-widest uppercase">
-                    <span className="w-8 h-px bg-sunset-gold"></span> EXPERIENCE FOCUS
+                    <span className="w-8 h-px bg-sunset-gold"></span> {philosophy.quoteLabel}
                   </div>
 
                   {/* 철학 인용문 */}
                   <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed text-slate-100">
-                    &ldquo;18년간 쌓아온 시스템 설계 경험과 AI 워크플로우를 결합해, 빠르면서도 신뢰할 수 있는 제품을 만듭니다.&rdquo;
+                    &ldquo;{philosophy.quote}&rdquo;
                   </blockquote>
                 </div>
               </div>
@@ -755,28 +745,32 @@ const App = () => {
             {/* CTA 헤더 */}
             <div className="space-y-6">
               <h2 className="text-5xl md:text-7xl font-black text-slate-900 tracking-tighter leading-[1.2]">
-                Let's <span className="text-sunset-gold">build</span> something great.
+                {contact.headline.map((segment, segmentIdx) => (
+                  segment.highlight
+                    ? <span key={segmentIdx} className="text-sunset-gold">{segment.text}</span>
+                    : <React.Fragment key={segmentIdx}>{segment.text}</React.Fragment>
+                ))}
               </h2>
               <p className="text-xl text-slate-600 max-w-xl mx-auto font-medium">
-                경력기술서 및 포트폴리오(PDF)가 필요하시면 연락 부탁드립니다.
+                {contact.description}
               </p>
             </div>
 
             {/* 소셜 링크 버튼 (GitHub, Email) */}
             <div className="flex justify-center gap-8 pt-4">
               <a
-                href="https://github.com/rlarua"
+                href={contact.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-20 h-20 md:w-20 md:h-20 min-h-[72px] min-w-[72px] rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center hover:border-sunset-gold/50 hover:bg-sunset-gold/5 transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-gold"
-                aria-label="GitHub Profile"
+                aria-label={contact.github.label}
               >
                 <Github className="w-8 h-8 text-slate-600 group-hover:text-sunset-gold transition-colors" />
               </a>
               <a
-                href="mailto:rlarua@outlook.com"
+                href={`mailto:${contact.email.address}`}
                 className="w-20 h-20 md:w-20 md:h-20 min-h-[72px] min-w-[72px] rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center hover:border-sunset-gold/50 hover:bg-sunset-gold/5 transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sunset-gold"
-                aria-label="Email Contact"
+                aria-label={contact.email.label}
               >
                 <Mail className="w-8 h-8 text-slate-600 group-hover:text-sunset-gold transition-colors" />
               </a>
@@ -791,8 +785,8 @@ const App = () => {
             <div className="pt-20 space-y-8">
               <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent w-full"></div>
               <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-slate-400 text-sm font-bold uppercase tracking-widest">
-                <span>© 2026 {profile.name}</span>
-                <span>South Korea</span>
+                <span>© {contact.copyrightYear} {profile.name}</span>
+                <span>{contact.location}</span>
               </div>
             </div>
           </div>
