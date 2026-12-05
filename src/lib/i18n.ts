@@ -15,9 +15,10 @@ export interface Dictionary {
   closeMenu: string
   switchToLight: string
   switchToDark: string
-  /** 언어 전환 버튼에 보이는 글자(전환될 언어의 약칭). */
-  switchLocaleShort: string
+  /** 언어 전환 버튼의 글자. 전환될 언어의 이름을 그 언어로 적는다. */
   switchLocale: string
+  /** switchLocale 글자의 언어 코드. */
+  switchLocaleLang: Locale
   close: string
   experienceSince: (year: number) => string
   projects: {
@@ -60,8 +61,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     closeMenu: '메뉴 닫기',
     switchToLight: '라이트 테마로 전환',
     switchToDark: '다크 테마로 전환',
-    switchLocaleShort: 'EN',
-    switchLocale: 'Switch to English',
+    switchLocale: 'English',
+    switchLocaleLang: 'en',
     close: '닫기',
     experienceSince: (year) => `${year}년부터`,
     projects: {
@@ -102,8 +103,8 @@ const dictionaries: Record<Locale, Dictionary> = {
     closeMenu: 'Close menu',
     switchToLight: 'Switch to light theme',
     switchToDark: 'Switch to dark theme',
-    switchLocaleShort: 'KO',
-    switchLocale: '한국어로 전환',
+    switchLocale: '한국어',
+    switchLocaleLang: 'ko',
     close: 'Close',
     experienceSince: (year) => `Since ${year}`,
     projects: {
