@@ -44,7 +44,7 @@ const TechStackSection = ({ index, onOpenProject, onGoToHistory }: TechStackSect
             return (
               <div
                 key={category.category}
-                className="grid gap-x-8 gap-y-5 border-t border-border py-8 last:border-b md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+                className="grid gap-x-8 gap-y-5 border-t border-border py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
               >
                 <h3 className="flex items-center gap-3 self-start text-heading font-bold">
                   <Icon className="size-6 shrink-0 text-accent-text" aria-hidden="true" />
