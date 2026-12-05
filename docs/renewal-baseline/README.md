@@ -27,12 +27,22 @@
 
 | 범주 | 모바일 | 데스크톱 |
 | :--- | :---: | :---: |
-| Performance | 미측정 | 미측정 |
+| Performance | 79 | 미측정 |
 | Accessibility | 87 | 87 |
 | Best Practices | 100 | 100 |
 | SEO | 82 | 82 |
 
-**Performance 점수는 측정하지 못했습니다.** 사용한 Chrome DevTools MCP의 Lighthouse 감사는 Performance 범주를 제공하지 않고, Lighthouse CLI(`npx lighthouse`) 실행은 세션 권한에서 거부되었습니다. 대신 같은 도구의 성능 트레이스로 아래 지표를 기록했습니다.
+Accessibility, Best Practices, SEO는 Chrome DevTools MCP의 Lighthouse 감사로 측정했습니다. 이 감사는 Performance 범주를 제공하지 않아, 모바일 Performance는 Lighthouse CLI 13.7.0(`npx lighthouse http://localhost:4173/ --only-categories=performance`, 기본 모바일 프로필·시뮬레이션 스로틀링)으로 따로 측정했습니다. 데스크톱 Performance는 측정하지 않았습니다.
+
+| 모바일 Performance 세부 지표 (Lighthouse CLI, 스로틀링 적용) | 값 |
+| :--- | :---: |
+| First Contentful Paint | 2.3s |
+| Largest Contentful Paint | 4.8s |
+| Total Blocking Time | 60ms |
+| Cumulative Layout Shift | 0.003 |
+| Speed Index | 3.2s |
+
+아래는 스로틀링 없이 성능 트레이스로 잰 값입니다. 위 표와 조건이 달라 수치를 직접 비교할 수 없습니다.
 
 | 지표 (스로틀링 없음, 캐시 무시 새로고침) | 모바일 375px | 데스크톱 1280px |
 | :--- | :---: | :---: |
