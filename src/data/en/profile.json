@@ -1,0 +1,147 @@
+{
+  "profile": {
+    "name": "Kim Myeonggyeom",
+    "initial": "M",
+    "title": "Full-Cycle Product Engineer",
+    "experience": {
+      "value": "18+",
+      "label": "YEARS"
+    },
+    "headline": [
+      "FULL-CYCLE",
+      "PRODUCT ENGINEER"
+    ],
+    "motto": "Building complete products with an AI-Native Workflow.",
+    "description": "For 18 years I have owned the full product lifecycle, from planning through development, deployment, and operations, breaking complex systems down into roles and coordinating them. Today I focus on designing AI-powered workflows."
+  },
+  "stats": [
+    {
+      "label": "Service Availability",
+      "value": "99.9%",
+      "desc": "High-availability (HA) architecture design"
+    },
+    {
+      "label": "Platform Delivery",
+      "value": "3 Months+",
+      "desc": "From tech stack design to MVP launch"
+    },
+    {
+      "label": "Data Processing Optimization",
+      "value": "4M+",
+      "desc": "Large-scale real-time data streaming design"
+    },
+    {
+      "label": "AI Accuracy",
+      "value": "99.2%",
+      "desc": "Deep learning-based image analysis and pattern recognition"
+    }
+  ],
+  "navigation": [
+    "About",
+    "Skills",
+    "Projects",
+    "Contact"
+  ],
+  "sections": {
+    "skills": {
+      "title": "Technology Stack",
+      "description": "Integrated capability from hardware control to distributed servers and AI pipelines"
+    },
+    "projects": {
+      "title": "Featured Projects",
+      "description": "Selected projects that solved real business problems."
+    },
+    "history": {
+      "title": "Complete Project History",
+      "description": "The full project history from 2006 to the present, in chronological order."
+    }
+  },
+  "categories": [
+    {
+      "value": "all",
+      "label": "ALL"
+    },
+    {
+      "value": "enterprise",
+      "label": "Enterprise"
+    },
+    {
+      "value": "mobile",
+      "label": "Cross Platform"
+    },
+    {
+      "value": "ai",
+      "label": "AI & Data"
+    }
+  ],
+  "philosophy": {
+    "label": "Engineering Philosophy",
+    "title": "AI-Native Workflow",
+    "lead": [
+      [
+        {
+          "text": "I design workflows that connect planning through operations."
+        }
+      ],
+      [
+        {
+          "text": "I put "
+        },
+        {
+          "text": "consistency and quality",
+          "highlight": true
+        },
+        {
+          "text": " ahead of speed."
+        }
+      ]
+    ],
+    "principles": [
+      {
+        "title": "Planning & Coordination",
+        "desc": "I divide and coordinate work among agents from a written work plan to create a consistent flow of execution."
+      },
+      {
+        "title": "Quality & Verification",
+        "desc": "I verify AI output with tests, reviews, and checklists, and ship only results that can be trusted."
+      },
+      {
+        "title": "Documentation & Traceability",
+        "desc": "I document decisions and change history to keep the development process reproducible."
+      }
+    ],
+    "quoteLabel": "EXPERIENCE FOCUS",
+    "quote": "I combine 18 years of system design experience with AI workflows to build products that are both fast and trustworthy."
+  },
+  "contact": {
+    "headline": [
+      {
+        "text": "Let's "
+      },
+      {
+        "text": "build",
+        "highlight": true
+      },
+      {
+        "text": " something great."
+      }
+    ],
+    "description": "Please get in touch if you need my résumé or portfolio (PDF).",
+    "github": {
+      "url": "https://github.com/rlarua",
+      "label": "GitHub Profile"
+    },
+    "email": {
+      "address": "rlarua@outlook.com",
+      "label": "Email Contact"
+    },
+    "location": "South Korea",
+    "copyrightYear": "2026"
+  },
+  "meta": {
+    "domain": "justin-mk.me",
+    "title": "Kim Myeonggyeom — Portfolio",
+    "gaId": "G-VD8780HSJ0",
+    "favicon": "/icon.svg"
+  }
+}

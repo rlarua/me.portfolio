@@ -1,0 +1,217 @@
+[
+    {
+        "id": 1,
+        "title": "AgentTeams",
+        "client": "AI coding agent orchestration platform (personal project)",
+        "period": "2026.02 - Present",
+        "siteUrl": "https://agentteams.run",
+        "tags": [
+            "TypeScript",
+            "Fastify",
+            "Next.js",
+            "React",
+            "PostgreSQL",
+            "Prisma",
+            "Tailwind CSS",
+            "Node.js",
+            "Cloudflare Pages",
+            "Railway"
+        ],
+        "description": "An orchestration platform for running AI coding agents as a team. It implements a human-in-the-loop architecture in which people start and review the work while AI handles the planning and execution in between. A monorepo of four workspaces: web dashboard, REST API, CLI, and Runner (daemon).",
+        "category": "ai",
+        "keyResults": [
+            "Designed the four-workspace monorepo (Web + API + CLI + Runner) and built the full stack solo",
+            "Built an AI agent task management system around a plan → execution → completion report lifecycle",
+            "Integrated multiple agent runners, including Claude Code, Codex, Gemini CLI, and OpenCode",
+            "Automated npm releases of the CLI (@agentteams/cli) and Runner (@agentteams/runner) packages",
+            "Handled data modeling and migrations on Supabase PostgreSQL with Prisma ORM"
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Community Content Platform",
+        "client": "Backend and admin development for a community platform serving B2B SaaS customers",
+        "period": "2026.01 - 2026.05",
+        "tags": [
+            "TypeScript",
+            "Fastify",
+            "Next.js",
+            "Prisma",
+            "PostgreSQL",
+            "AWS",
+            "Docker"
+        ],
+        "description": "A community platform with multiple content types (posts, magazines, Q&A), quests, events, polls, reviews, and a point/badge reward system. A full-stack monorepo built on an MSA authentication structure, comprising the API server, admin panel, demo site, and batch jobs.",
+        "category": "enterprise",
+        "keyResults": [
+            "Designed and implemented RESTful API endpoints across 40+ domains on Fastify v5 + Prisma v7",
+            "Designed the polymorphic content structure (POST/MAGAZINE/QA) and the point/badge reward system",
+            "Built the Next.js admin panel and demo site (static deployment on S3)",
+            "Set up AWS EB + Aurora PostgreSQL + Lambda infrastructure and a GitHub Actions CI/CD pipeline",
+            "Established K6 load testing and node:test-based integration testing"
+        ]
+    },
+    {
+        "id": 3,
+        "title": "ISH Platform",
+        "client": "Manufacturing data intelligence solutions company",
+        "period": "2024.10 - 2025.03",
+        "tags": [
+            "C#",
+            "ASP.NET Core",
+            "React.js",
+            "Docker",
+            "PostgreSQL"
+        ],
+        "description": "Designed the 3-tier system architecture and developed the API and web servers for a metadata management system built on manufacturing domain knowledge (CDD/ecl@ss).",
+        "category": "enterprise",
+        "keyResults": [
+            "Built a metadata registry based on ISO/IEC standards",
+            "Established data integration and interoperability across heterogeneous systems",
+            "Reduced master data management effort by automating Semantic ID mapping"
+        ]
+    },
+    {
+        "id": 4,
+        "title": "NIR Data Gathering",
+        "client": "Global food and bio company",
+        "period": "2024.04 - 2024.05",
+        "tags": [
+            "C# WPF",
+            "Modbus RTU",
+            "PostgreSQL",
+            "Figma"
+        ],
+        "description": "Automated the manual collection and management of NIR analysis data in a bio process by introducing Modbus-based standardization, real-time collection, and database history tracking, eliminating user input errors.",
+        "category": "enterprise",
+        "keyResults": [
+            "Greatly reduced data collection and management time compared with manual entry",
+            "Implemented stable Modbus communication with 3-second polling",
+            "Kept the system extensible for AI analysis integration"
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Equipment Intelligence Platform",
+        "client": "Korea's largest energy and electronic materials conglomerate",
+        "period": "2023.09 - 2023.12",
+        "tags": [
+            "C#",
+            "ASP.NET Core",
+            "MQTT",
+            "InfluxDB",
+            "MariaDB"
+        ],
+        "description": "Built a platform unifying real-time and historical equipment data using a Global–Local distributed structure and a TSDB-based design, achieving throughput of 40,000+ events per hour.",
+        "category": "enterprise",
+        "keyResults": [
+            "Established a stable Global/Local distributed architecture",
+            "Enterprise-grade platform design",
+            "Designed and developed equipment data collection, analysis, and monitoring",
+            "Designed and developed MQTT-based high-volume data processing",
+            "Completed design and development within 3 months"
+        ]
+    },
+    {
+        "id": 6,
+        "title": "AI_SVR Module",
+        "client": "National transportation infrastructure public corporation",
+        "period": "2022.03 - 2022.05",
+        "tags": [
+            "Python",
+            "TensorFlow",
+            "C#",
+            "Shared Memory"
+        ],
+        "description": "Designed and developed an AI module that detects improperly loaded cargo for the fixed axle load scale system. Built the training server and implemented the model retraining pipeline (VGG16, ResNet, Xception).",
+        "category": "ai",
+        "keyResults": [
+            "Achieved 99.52% accuracy in vehicle classification and improper-load detection",
+            "Integrated reliably with the legacy environment through a Shared Memory-based design",
+            "Secured operational scalability by separating out the model retraining server"
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Global Retro Camera Service",
+        "client": "AI-based image/camera service startup",
+        "period": "2021.03 - 2021.05",
+        "tags": [
+            "Swift",
+            "OpenGL",
+            "Firebase",
+            "Azure",
+            "MySQL"
+        ],
+        "description": "An AI filter camera app that reinterprets the feel of film cameras. Proposed the new service and led the entire process, from UI/UX design and server setup to app development.",
+        "category": "mobile",
+        "keyResults": [
+            "Built an OpenGL-based image processing pipeline",
+            "Launched and operated the iOS service",
+            "Reached 1.2K MAU shortly after launch"
+        ]
+    },
+    {
+        "id": 8,
+        "title": "PrinShare",
+        "client": "AI-based image/camera service startup",
+        "period": "2019.01 - 2019.05",
+        "tags": [
+            "Java",
+            "Swift",
+            "PHP",
+            "Node.js",
+            "Serverless (Azure Function)",
+            "MySQL"
+        ],
+        "description": "For an image analysis-based O2O photo printing service, removed the upload bottleneck and advanced the geofencing- and keyword-based ad matching algorithm.",
+        "category": "ai",
+        "keyResults": [
+            "Removed the image analysis bottleneck with parallel processing and a Redis cache",
+            "Advanced ad matching based on geofencing and image keywords",
+            "Refined ad matching by filtering the analyzed keywords"
+        ]
+    },
+    {
+        "id": 9,
+        "title": "B9",
+        "client": "Major Korean media/broadcasting company",
+        "period": "2017.04 - 2017.10",
+        "tags": [
+            "Java",
+            "Swift",
+            "OpenGL",
+            "PHP",
+            "Node.js",
+            "RTMP",
+            "HLS",
+            "Azure",
+            "MySQL"
+        ],
+        "description": "A live streaming platform specialized in pet content. Combined the technology accumulated at a global-service startup to build a complete platform for the Korean market.",
+        "category": "mobile",
+        "keyResults": [
+            "Launched and operated the service on iOS and Android simultaneously",
+            "Applied short-form-based interaction UI/UX"
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Fixed Axle Load Scale Platform",
+        "client": "National transportation infrastructure public corporation",
+        "period": "2012.02 - 2013.06",
+        "tags": [
+            "C#",
+            "PostgreSQL",
+            "TCP/IP",
+            "RS232"
+        ],
+        "description": "Built the measurement, judgment, and control software for on-site operation of fixed axle load scales. A public infrastructure measurement system designed for 24/365 uninterrupted operation.",
+        "category": "enterprise",
+        "keyResults": [
+            "Productized the measurement, judgment, and reporting flow to on-site operating standards",
+            "Met quality and performance evaluation test criteria",
+            "Designed and developed for 24/365 uninterrupted operation"
+        ]
+    }
+]

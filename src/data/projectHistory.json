@@ -32,7 +32,7 @@
                 "client": "글로벌 종합 식품/바이오 기업",
                 "period": "2024.03~2024.05",
                 "desc": "바이오 공정 내 NIR 분석 데이터 자동화 측정 및 수집 시스템 - Modbus 통신 기반 자동화 측정 소프트웨어 개발",
-                "tech": "C# 7.0, PostgreSQL, Modbus RPU",
+                "tech": "C# 7.0, PostgreSQL, Modbus RTU",
                 "iconType": "Server"
             },
             {
@@ -138,7 +138,7 @@
         ]
     },
     {
-        "period": "2007 ~ 2014",
+        "period": "2006 ~ 2014",
         "milestone": "공공 인프라 엔지니어링",
         "projects": [
             {
@@ -222,7 +222,7 @@
                 "iconType": "Layout"
             },
             {
-                "title": "이동식 축중기 인디게이터",
+                "title": "이동식 축중기 인디케이터",
                 "client": "국가 교통 인프라 공기업",
                 "period": "2006.12~2007.10",
                 "desc": "과적 단속을 위한 이동식 축중기 중량 표시기 개발 - Bluetooth 연동 휴대용 측정 장치",

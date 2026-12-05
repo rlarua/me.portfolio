@@ -1,0 +1,234 @@
+[
+    {
+        "period": "2022 ~ Present",
+        "milestone": "Enterprise AI & Platform",
+        "projects": [
+            {
+                "title": "AgentTeams",
+                "client": "AI coding agent orchestration platform (personal project)",
+                "period": "2026.02~Present",
+                "desc": "An orchestration platform for running AI coding agents as a team - a monorepo of four workspaces: web dashboard, REST API, CLI, and Runner",
+                "tech": "TypeScript, Fastify, Next.js, React, PostgreSQL, Prisma, Cloudflare Pages, Railway",
+                "iconType": "Cpu"
+            },
+            {
+                "title": "Community Content Platform",
+                "client": "Community platform for B2B SaaS customers",
+                "period": "2026.01~2026.05",
+                "desc": "A community platform with multiple content types, quests, and a reward system - a full-stack monorepo with a Fastify v5 + Prisma v7 API server and a Next.js admin panel",
+                "tech": "TypeScript, Fastify, Next.js, Prisma, PostgreSQL, AWS, Docker",
+                "iconType": "Layout"
+            },
+            {
+                "title": "ISH Platform (Manufacturing Metadata Management System)",
+                "client": "Manufacturing data intelligence solutions company",
+                "period": "2024.10~2025.03",
+                "desc": "A semantic metadata management system built on manufacturing domain knowledge - designed and developed the ISH API and web servers",
+                "tech": "C# 8.0, React.js, PostgreSQL, Docker",
+                "iconType": "Layout"
+            },
+            {
+                "title": "NIR Data Gathering",
+                "client": "Global food and bio company",
+                "period": "2024.03~2024.05",
+                "desc": "An automated measurement and collection system for NIR analysis data in a bio process - developed Modbus-based automated measurement software",
+                "tech": "C# 7.0, PostgreSQL, Modbus RTU",
+                "iconType": "Server"
+            },
+            {
+                "title": "Equipment Intelligence Platform",
+                "client": "Korea's largest energy and electronic materials conglomerate",
+                "period": "2023.07~2023.12",
+                "desc": "Designed and built a TSDB-based high-volume data operations platform - developed data gathering, the integrated control server, and the monitoring site",
+                "tech": "C# 7.0, MariaDB, InfluxDB",
+                "iconType": "Database"
+            },
+            {
+                "title": "Next-Generation iOS App for a Major Korean Car-Sharing Service",
+                "client": "Major Korean car-sharing platform",
+                "period": "2023.04~2023.07",
+                "desc": "Next-generation app development (2.2M MAU) - iOS development on the RIBs architecture",
+                "tech": "Swift, iOS, RIBs, XCode",
+                "iconType": "Smartphone"
+            },
+            {
+                "title": "Regional Public Health Information System - Health Management",
+                "client": "Public agency under the Ministry of Health and Welfare",
+                "period": "2022.10~2023.03",
+                "desc": "Developed a public health and health management system - device and consumables inventory management, staff task and service schedule management, and mission push notifications for participants",
+                "tech": "Java, Oracle, WebSquare5, Eclipse",
+                "iconType": "Server"
+            },
+            {
+                "title": "Improper Load Enforcement System (AI_SVR Module)",
+                "client": "National transportation infrastructure public corporation",
+                "period": "2022.01~2022.06",
+                "desc": "Developed an AI-based improper-load detection module - an enforcement system for improperly loaded trucks based on VGG16, ResNet, and Xception (99.52% accuracy)",
+                "tech": "C#, Python, TensorFlow, VGG16/ResNet/Xception",
+                "iconType": "Cpu"
+            }
+        ]
+    },
+    {
+        "period": "2019 ~ 2021",
+        "milestone": "Consumer Product Full-Stack",
+        "projects": [
+            {
+                "title": "Global Retro Camera Service",
+                "client": "AI-based image/camera service startup",
+                "period": "2021.01~2021.06",
+                "desc": "Developed an AI-based filter camera service - keyword extraction from image analysis, AI-based filter generation logic, and Firebase/Amplitude integration",
+                "tech": "Swift, iOS, OpenGL, Firebase, Deep Learning",
+                "iconType": "Smartphone"
+            },
+            {
+                "title": "PrinShare Enhancement (Government-Funded Project)",
+                "client": "AI-based image/camera service startup",
+                "period": "2020.01~2020.12",
+                "desc": "Enhanced the image analysis and photo printing service - celebrity detection with Azure Machine Learning, geofencing ad matching, and a Windows test app",
+                "tech": "Java, Swift, PHP, Node.js, C#, MySQL, Azure Machine Learning",
+                "iconType": "Cpu"
+            },
+            {
+                "title": "PrinShare",
+                "client": "AI-based image/camera service startup",
+                "period": "2019.01~2019.05",
+                "desc": "Stabilized the image analysis and photo printing service - SQL optimization, cloud migration from AWS to Azure, and a move to a serverless architecture",
+                "tech": "Java, Swift, PHP, Node.js, C#, MySQL, AWS/Azure Machine Learning, Serverless",
+                "iconType": "Database"
+            }
+        ]
+    },
+    {
+        "period": "2015 ~ 2018",
+        "milestone": "CTO at a Global-Service Startup",
+        "projects": [
+            {
+                "title": "B9 – Your Pet Video Story Community",
+                "client": "Major Korean media/broadcasting company",
+                "period": "2017.06~2018.05",
+                "desc": "Built a media platform dedicated to pets - Azure global cloud, OpenGL video editing, real-time live commerce, and a C2C open market",
+                "tech": "Node.js, C#, Java, Swift, MySQL, MariaDB, NoSQL, OpenGL, MS Azure, RTMP, HLS, WebSocket",
+                "iconType": "Layout"
+            },
+            {
+                "title": "Love.ly – Live Social Community",
+                "client": "Global-service startup",
+                "period": "2016.08~2017.06",
+                "desc": "Built a global real-time streaming platform - Azure-based social network, OpenGL video editing, real-time live broadcasting, and a C2C marketplace",
+                "tech": "Node.js, C#, Java, Swift, MySQL, MariaDB, NoSQL, OpenGL, MS Azure, RTMP, HLS, WebSocket",
+                "iconType": "Server"
+            },
+            {
+                "title": "72CAST video commerce platform",
+                "client": "Global automotive brand / overseas media group",
+                "period": "2014.07~2016.08",
+                "desc": "Developed a live commerce MVP - C2C open market and real-time live commerce broadcasting",
+                "tech": "Node.js, C#, Java, Swift, MySQL, MariaDB, NoSQL, OpenGL, MS Azure, RTMP, HLS, WebSocket",
+                "iconType": "Zap"
+            },
+            {
+                "title": "BAUBOX",
+                "client": "Global-service startup",
+                "period": "2015.07~2015.12",
+                "desc": "Developed a pet supplies subscription service - Facebook Paper-style UI/UX and a recurring subscription platform",
+                "tech": "Java, C#, MS-SQL, WebAPI",
+                "iconType": "Globe"
+            }
+        ]
+    },
+    {
+        "period": "2006 ~ 2014",
+        "milestone": "Public Infrastructure Engineering",
+        "projects": [
+            {
+                "title": "Gas Station POS",
+                "client": "Marketing and distribution company affiliated with a major conglomerate",
+                "period": "2013.07~2014.07",
+                "desc": "Developed a gas station payment and operations system - wired/wireless payment terminal communication and firmware updates",
+                "tech": "C# 4.0, MS-SQL, TCP/IP/RS232, Thread Pool",
+                "iconType": "Smartphone"
+            },
+            {
+                "title": "Fixed Axle Load Scale – New Product Development",
+                "client": "National transportation infrastructure public corporation",
+                "period": "2012.02~2013.06",
+                "desc": "Overloaded truck enforcement system for expressway tollgates - weight detection of moving vehicles, linked with license plate recognition and VMS",
+                "tech": "C# 4.0, PostgreSQL, TCP/IP, RS232",
+                "iconType": "Server"
+            },
+            {
+                "title": "SI Automation",
+                "client": "Global shipping and logistics IT solutions company",
+                "period": "2011.06~2012.02",
+                "desc": "Built a maritime logistics automation system - OCR-based automated logistics processing, WCF server development, and a common framework",
+                "tech": "C# 4.0, PostgreSQL, WCF, Named Pipe, Office programming",
+                "iconType": "Zap"
+            },
+            {
+                "title": "Lodu",
+                "client": "Startup",
+                "period": "2011.01~2011.05",
+                "desc": "A university admissions solution - Android/iOS mobile development",
+                "tech": "Java, Objective-C",
+                "iconType": "Smartphone"
+            },
+            {
+                "title": "Construction Company ERP",
+                "client": "Top-tier major Korean construction company",
+                "period": "2010.01~2010.06",
+                "desc": "Developed an in-house enterprise resource planning (ERP) system - WPF-based construction ERP",
+                "tech": "C# 3.5, MS-SQL, WPF",
+                "iconType": "Database"
+            },
+            {
+                "title": "Fixed Axle Load Scale (Cambodia)",
+                "client": "Cambodia",
+                "period": "2009.08~2009.11",
+                "desc": "Stabilized axle load scales for the Cambodian environment",
+                "tech": "C++, MS-SQL, RS232",
+                "iconType": "Server"
+            },
+            {
+                "title": "OpenMarket",
+                "client": "Startup",
+                "period": "2009.01~2009.05",
+                "desc": "A system for automatically uploading open-market product listings and crawling purchase status",
+                "tech": "C# 3.5, MySQL",
+                "iconType": "Globe"
+            },
+            {
+                "title": "Itemseller",
+                "client": "Startup",
+                "period": "2008.12~2009.06",
+                "desc": "Developed a brokerage program for game item sales",
+                "tech": "VB6.0, MySQL, Socket",
+                "iconType": "Zap"
+            },
+            {
+                "title": "Overture Bidding Program",
+                "client": "Startup",
+                "period": "2008.12~2009.06",
+                "desc": "Developed optimal bidding logic for Company N's keyword ads",
+                "tech": "C# 3.5",
+                "iconType": "Cpu"
+            },
+            {
+                "title": "Parking Control System",
+                "client": "Top-ranked national university in Korea",
+                "period": "2007.10~2008.12",
+                "desc": "Built a parking barrier control and management system - RF-Reader integration and parking control at the Nadeulmok gate",
+                "tech": "CuBasic, VB6.0, RS232, Socket, RF-Reader",
+                "iconType": "Layout"
+            },
+            {
+                "title": "Portable Axle Load Scale Indicator",
+                "client": "National transportation infrastructure public corporation",
+                "period": "2006.12~2007.10",
+                "desc": "Developed a weight indicator for portable axle load scales used in overload enforcement - a handheld measuring device with Bluetooth",
+                "tech": "CT1720 Basic, RS232, Bluetooth",
+                "iconType": "Cpu"
+            }
+        ]
+    }
+]

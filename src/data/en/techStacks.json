@@ -1,0 +1,259 @@
+[
+  {
+    "category": "Native & App",
+    "icon": "Smartphone",
+    "stack": [
+      {
+        "name": "Mobile",
+        "skills": [
+          "Swift",
+          "Kotlin",
+          "Java",
+          "Objective-C"
+        ],
+        "projects": [
+          "Car-Sharing Service iOS",
+          "Retro Camera Service",
+          "PrinShare",
+          "B9",
+          "Love.ly",
+          "72CAST",
+          "BAUBOX",
+          "Lodu"
+        ]
+      },
+      {
+        "name": "Desktop",
+        "skills": [
+          "WPF",
+          "WinForms",
+          "Windows Service"
+        ],
+        "projects": [
+          "NIR Data Gathering",
+          "Equipment Intelligence Platform",
+          "Construction Company ERP",
+          "Gas Station POS",
+          "Fixed Axle Load Scale",
+          "SI Automation",
+          "OpenMarket",
+          "Overture"
+        ]
+      },
+      {
+        "name": "Frontend",
+        "skills": [
+          "React.js",
+          "PHP"
+        ],
+        "projects": [
+          "AgentTeams",
+          "ISH Platform",
+          "PrinShare",
+          "B9",
+          "Love.ly",
+          "72CAST"
+        ]
+      },
+      {
+        "name": "Graphics",
+        "skills": [
+          "OpenGL ES"
+        ],
+        "projects": [
+          "Retro Camera Service",
+          "B9",
+          "Love.ly",
+          "72CAST"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Distributed Server",
+    "icon": "Server",
+    "stack": [
+      {
+        "name": "Backend",
+        "skills": [
+          "TypeScript",
+          "C#",
+          "Java",
+          "Node.js",
+          "Python",
+          "PHP"
+        ],
+        "projects": [
+          "AgentTeams",
+          "Community Content Platform",
+          "ISH Platform",
+          "NIR Data Gathering",
+          "Equipment Intelligence Platform",
+          "Regional Public Health Information System",
+          "Improper Load Enforcement System",
+          "PrinShare",
+          "B9",
+          "Love.ly",
+          "72CAST",
+          "BAUBOX"
+        ]
+      },
+      {
+        "name": "API",
+        "skills": [
+          "Fastify",
+          "ASP.NET Core",
+          "WebAPI",
+          "WCF"
+        ],
+        "projects": [
+          "AgentTeams",
+          "Community Content Platform",
+          "ISH Platform",
+          "Equipment Intelligence Platform",
+          "BAUBOX",
+          "SI Automation"
+        ]
+      },
+      {
+        "name": "Streaming",
+        "skills": [
+          "RTMP",
+          "HLS",
+          "WebRTC"
+        ],
+        "projects": [
+          "B9",
+          "Love.ly",
+          "72CAST"
+        ]
+      },
+      {
+        "name": "IoT",
+        "skills": [
+          "MQTT",
+          "Modbus RTU",
+          "TCP/IP",
+          "RS232"
+        ],
+        "projects": [
+          "NIR Data Gathering",
+          "Equipment Intelligence Platform",
+          "Gas Station POS",
+          "Fixed Axle Load Scale",
+          "Portable Axle Load Scale",
+          "Parking Control System"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Data & AI",
+    "icon": "Database",
+    "stack": [
+      {
+        "name": "DB",
+        "skills": [
+          "PostgreSQL",
+          "Prisma",
+          "MySQL",
+          "MariaDB",
+          "Oracle",
+          "MongoDB",
+          "Redis",
+          "InfluxDB"
+        ],
+        "projects": [
+          "AgentTeams",
+          "Community Content Platform",
+          "ISH Platform",
+          "NIR Data Gathering",
+          "Equipment Intelligence Platform",
+          "Regional Public Health Information System",
+          "PrinShare",
+          "B9",
+          "Love.ly",
+          "72CAST",
+          "Fixed Axle Load Scale",
+          "SI Automation",
+          "OpenMarket",
+          "Itemseller"
+        ]
+      },
+      {
+        "name": "TensorFlow",
+        "skills": [
+          "VGG16",
+          "ResNet",
+          "Xception"
+        ],
+        "projects": [
+          "Improper Load Enforcement System"
+        ]
+      },
+      {
+        "name": "ML Services",
+        "skills": [
+          "Azure ML",
+          "Firebase ML",
+          "AWS Rekognition"
+        ],
+        "projects": [
+          "Retro Camera Service",
+          "PrinShare"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Infrastructure",
+    "icon": "Globe",
+    "stack": [
+      {
+        "name": "Cloud",
+        "skills": [
+          "Azure",
+          "AWS",
+          "Firebase",
+          "Cloudflare Pages",
+          "Railway"
+        ],
+        "projects": [
+          "AgentTeams",
+          "Community Content Platform",
+          "Retro Camera Service",
+          "PrinShare",
+          "B9",
+          "Love.ly",
+          "72CAST"
+        ]
+      },
+      {
+        "name": "Container",
+        "skills": [
+          "Docker"
+        ],
+        "projects": [
+          "Community Content Platform",
+          "ISH Platform"
+        ]
+      },
+      {
+        "name": "Analytics",
+        "skills": [
+          "Amplitude",
+          "Google Analytics",
+          "Firebase Performance"
+        ],
+        "projects": [
+          "Car-Sharing Service iOS",
+          "Retro Camera Service",
+          "PrinShare",
+          "B9",
+          "Love.ly",
+          "72CAST"
+        ]
+      }
+    ]
+  }
+]
