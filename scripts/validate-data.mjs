@@ -149,6 +149,63 @@ requireText(contact?.github, ['url', 'label'], 'profile.json contact.github')
 requireText(contact?.email, ['address', 'label'], 'profile.json contact.email')
 requireText(meta, ['domain', 'title', 'gaId', 'favicon'], 'profile.json meta')
 
+// --- 한/영 구조 일치 ---
+// 영문본은 한국어 원본과 같은 구조·순서·id여야 한다. 문자열 내용은 달라도 되지만 형태는 같아야 한다.
+const SAME_VALUE_KEYS = new Set([
+  'id', 'category', 'iconType', 'icon', 'siteUrl', 'tags', 'skills',
+  'url', 'address', 'gaId', 'domain', 'favicon', 'highlight', 'copyrightYear',
+])
+const compareShape = (ko, en, where, key = '') => {
+  if (Array.isArray(ko) || Array.isArray(en)) {
+    if (!Array.isArray(ko) || !Array.isArray(en)) return errors.push(`${where}: 한/영 타입 불일치(배열)`)
+    if (ko.length !== en.length) return errors.push(`${where}: 한/영 배열 길이 불일치 (${ko.length} / ${en.length})`)
+    if (SAME_VALUE_KEYS.has(key) && JSON.stringify(ko) !== JSON.stringify(en)) {
+      errors.push(`${where}: 한/영 값이 같아야 함`)
+    }
+    ko.forEach((item, index) => compareShape(item, en[index], `${where}[${index}]`, key))
+    return
+  }
+  if (ko !== null && typeof ko === 'object') {
+    if (en === null || typeof en !== 'object') return errors.push(`${where}: 한/영 타입 불일치(객체)`)
+    const koKeys = Object.keys(ko)
+    const enKeys = Object.keys(en)
+    if (koKeys.join('|') !== enKeys.join('|')) {
+      return errors.push(`${where}: 한/영 키 불일치 (${koKeys.join(', ')} / ${enKeys.join(', ')})`)
+    }
+    for (const childKey of koKeys) compareShape(ko[childKey], en[childKey], `${where}.${childKey}`, childKey)
+    return
+  }
+  if (typeof ko !== typeof en) return errors.push(`${where}: 한/영 타입 불일치 (${typeof ko} / ${typeof en})`)
+  if (SAME_VALUE_KEYS.has(key) && ko !== en) errors.push(`${where}: 한/영 값이 같아야 함 ("${ko}" / "${en}")`)
+  if (typeof en === 'string' && en.trim() === '') errors.push(`${where}: 영문 값이 비어 있음`)
+  if (typeof en === 'string' && /[가-힣]/.test(en)) warnings.push(`${where}: 영문본에 한글이 남아 있음 ("${en}")`)
+}
+
+const enProjects = load('en/projects.json')
+const enHistory = load('en/projectHistory.json')
+const enTechStacks = load('en/techStacks.json')
+const enProfile = load('en/profile.json')
+compareShape(projects, enProjects, 'en/projects.json')
+compareShape(history, enHistory, 'en/projectHistory.json')
+compareShape(techStacks, enTechStacks, 'en/techStacks.json')
+compareShape(profileData, enProfile, 'en/profile.json')
+categories.forEach((category, index) => {
+  if (category.value !== enProfile.categories?.[index]?.value) {
+    errors.push(`en/profile.json categories[${index}]: value가 한국어 원본과 같아야 함`)
+  }
+})
+
+// 스택 → 프로젝트 교차 참조는 한국어 제목으로 매칭한 위치(id·인덱스)를 쓰므로,
+// 영문본은 같은 자리에 같은 개수의 프로젝트명이 있기만 하면 같은 대상으로 해석된다.
+const countStackLinks = (stacks) =>
+  stacks.reduce((total, category) => total + category.stack.reduce((sum, group) => sum + group.projects.length, 0), 0)
+const stackLinkCount = { ko: countStackLinks(techStacks), en: countStackLinks(enTechStacks) }
+if (stackLinkCount.ko !== stackLinkCount.en) {
+  errors.push(`스택 → 프로젝트 참조 개수 불일치 (한 ${stackLinkCount.ko} / 영 ${stackLinkCount.en})`)
+}
+const enHistoryProjectCount = enHistory.reduce((total, phase) => total + phase.projects.length, 0)
+const enStackGroupCount = enTechStacks.reduce((total, category) => total + category.stack.length, 0)
+
 // --- 건수 ---
 const counts = {
   featuredProjects: projects.length,
@@ -164,6 +221,10 @@ for (const [key, expected] of Object.entries(EXPECTED_COUNTS)) {
 console.log(
   `건수: 주요 프로젝트 ${counts.featuredProjects} / 이력 ${counts.historyProjects} / Phase ${counts.historyPhases} / 스택 카테고리 ${counts.stackCategories} / 스택 그룹 ${counts.stackGroups}`,
 )
+console.log(
+  `건수(영문): 주요 프로젝트 ${enProjects.length} / 이력 ${enHistoryProjectCount} / Phase ${enHistory.length} / 스택 카테고리 ${enTechStacks.length} / 스택 그룹 ${enStackGroupCount}`,
+)
+console.log(`스택 → 프로젝트 참조: 한 ${stackLinkCount.ko}건 / 영 ${stackLinkCount.en}건`)
 for (const warning of warnings) console.warn(`경고: ${warning}`)
 for (const error of errors) console.error(`오류: ${error}`)
 console.log(`결과: 오류 ${errors.length}건, 경고 ${warnings.length}건`)
