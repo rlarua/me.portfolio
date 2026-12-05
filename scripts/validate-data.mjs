@@ -104,7 +104,7 @@ techStacks.forEach((category, categoryIndex) => {
 
 // --- profile.json ---
 const profileData = load('profile.json')
-const { profile, stats, navigation, sections, categories, philosophy, contact, meta } = profileData
+const { profile, stats, sections, categories, philosophy, contact, meta } = profileData
 requireText(profile, ['name', 'initial', 'title', 'motto', 'description'], 'profile.json profile')
 requireText(profile?.experience, ['value', 'label'], 'profile.json profile.experience')
 requireTextList(profile, ['headline'], 'profile.json profile')

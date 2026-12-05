@@ -165,4 +165,4 @@ npm run validate:data
 ---
 
 ## 💡 팁: 아이콘 추가하기
-새로운 아이콘을 사용하려면 `src/App.jsx`의 `getIcon` 함수에 `lucide-react` 아이콘을 추가로 등록해야 합니다.
+새로운 아이콘을 사용하려면 `src/lib/types.ts`의 `ICON_TYPES`와 `src/lib/iconMap.ts`에 `lucide-react` 아이콘을 등록하고, `scripts/validate-data.mjs`의 허용 목록에도 추가해야 합니다. 리뉴얼 전 화면(`src/App.jsx`)은 자체 `getIcon` 함수를 쓰므로, 그 화면이 남아 있는 동안에는 그쪽에도 등록합니다.
