@@ -19,7 +19,7 @@ interface TechStackSectionProps {
 const getPanelId = (ref: StackRef) => `stack-panel-${ref.categoryIndex}-${ref.groupIndex}`
 
 const projectLinkClassName =
-  'group flex w-full items-center justify-between gap-4 border-t border-border py-3 text-left text-body transition-colors duration-200 hover:text-accent-text focus-visible:text-accent-text'
+  'group flex w-full items-center justify-between gap-4 border-b border-border py-3 text-left text-body transition-colors duration-200 hover:text-accent-text focus-visible:text-accent-text'
 
 /** 기술 스택 탐색: 그룹을 고르면 세부 스킬과 연관 프로젝트가 그 자리에서 펼쳐진다. */
 const TechStackSection = ({ index, onOpenProject, onGoToHistory }: TechStackSectionProps) => {
@@ -46,7 +46,7 @@ const TechStackSection = ({ index, onOpenProject, onGoToHistory }: TechStackSect
                 key={category.category}
                 className="grid gap-x-8 gap-y-5 border-t border-border py-8 last:border-b md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
               >
-                <h3 className="flex items-center gap-3 text-heading font-bold">
+                <h3 className="flex items-center gap-3 self-start text-heading font-bold">
                   <Icon className="size-6 shrink-0 text-accent-text" aria-hidden="true" />
                   {category.category}
                 </h3>
@@ -81,7 +81,7 @@ const TechStackSection = ({ index, onOpenProject, onGoToHistory }: TechStackSect
                   </ul>
 
                   {openGroup && openGroupRef ? (
-                    <div id={getPanelId(openGroupRef)} className="mt-8 grid animate-fade-in gap-8 sm:grid-cols-2">
+                    <div id={getPanelId(openGroupRef)} className="mt-8 grid animate-fade-in gap-8">
                       <div>
                         <h4 className="text-caption font-semibold text-muted uppercase">{t.stacks.skills}</h4>
                         <ul className="mt-4 flex flex-wrap gap-2">
@@ -94,7 +94,7 @@ const TechStackSection = ({ index, onOpenProject, onGoToHistory }: TechStackSect
                       </div>
                       <div>
                         <h4 className="text-caption font-semibold text-muted uppercase">{t.stacks.relatedProjects}</h4>
-                        <ul className="mt-4 border-b border-border">
+                        <ul className="mt-1 grid gap-x-8 sm:grid-cols-2">
                           {resolveStackProjects(openGroupRef, locale).map((link) => {
                             const { featuredId, history } = link
                             return (
@@ -122,7 +122,7 @@ const TechStackSection = ({ index, onOpenProject, onGoToHistory }: TechStackSect
                                     <ArrowDown className="size-4 shrink-0 text-muted group-hover:text-accent-text" aria-hidden="true" />
                                   </button>
                                 ) : (
-                                  <span className="block border-t border-border py-3 text-body text-muted">{link.name}</span>
+                                  <span className="block border-b border-border py-3 text-body text-muted">{link.name}</span>
                                 )}
                               </li>
                             )
