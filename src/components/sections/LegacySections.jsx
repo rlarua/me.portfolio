@@ -4,17 +4,14 @@ import React, { useState } from 'react';
 import { Code2, Cpu, Database, Globe, Layout, Zap, Server, Smartphone, ChevronRight } from 'lucide-react';
 // eslint-disable-next-line no-unused-vars -- JSX에서 motion.div로만 쓰여 규칙이 사용을 인식하지 못한다.
 import { motion, AnimatePresence } from 'framer-motion';
-import projectsData from '@/data/projects.json';
 import projectHistoryData from '@/data/projectHistory.json';
 import techStacksData from '@/data/techStacks.json';
 import profileData from '@/data/profile.json';
 import TechStackModal from '@/components/TechStackModal';
 import HistoryCard from '@/components/HistoryCard';
-import ProjectCard from '@/components/ProjectCard';
 import TechStackItem from '@/components/TechStackItem';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const LegacySections = () => {
+const LegacySections = ({ part }) => {
 
   // --- 상태 관리 (State Management) ---
 
@@ -23,7 +20,6 @@ const LegacySections = () => {
 
   // 프로젝트 필터링 탭 상태 (all, enterprise, mobile, ai)
   // 탭 변경 시 filteredProjects가 자동으로 재계산됩니다.
-  const [activeTab, setActiveTab] = useState('all');
 
   // 선택된 기술 스택 정보 (모달 표시용)
   // TechStackItem 클릭 시 해당 스택의 상세 정보를 저장하고 TechStackModal을 엽니다.
@@ -53,7 +49,7 @@ const LegacySections = () => {
    * - motto: 핵심 가치 메시지
    * - description: 경력 요약
    */
-  const { sections, categories } = profileData;
+  const { sections } = profileData;
 
   /**
    * 주요 성과 통계 데이터
@@ -120,7 +116,6 @@ const LegacySections = () => {
    * projects.json에서 로드한 주요 프로젝트 목록입니다.
    * Featured Projects 섹션에서 탭 필터링과 함께 사용됩니다.
    */
-  const projects = projectsData;
 
   /**
    * 필터링된 프로젝트 목록
@@ -129,9 +124,6 @@ const LegacySections = () => {
    * - 'all': 모든 프로젝트 표시
    * - 'enterprise', 'mobile', 'ai': 해당 카테고리만 표시
    */
-  const filteredProjects = activeTab === 'all'
-    ? projects
-    : projects.filter(p => p.category === activeTab);
 
   /**
    * 프로젝트 카드 상태 관리
@@ -139,15 +131,12 @@ const LegacySections = () => {
    * - hoveredProjectId: 데스크톱에서 호버된 프로젝트 ID (자동 확장)
    * - expandedProjectId: 모바일에서 클릭으로 확장된 프로젝트 ID
    */
-  const [hoveredProjectId, setHoveredProjectId] = useState(null);
-  const [expandedProjectId, setExpandedProjectId] = useState(null);
 
   /**
    * 탭 레이블 매핑
    * 
    * 탭 value를 실제 표시될 레이블로 변환합니다.
    */
-  const tabLabels = Object.fromEntries(categories.map(({ value, label }) => [value, label]));
 
   /**
    * 프로젝트 이력 데이터 변환
@@ -174,6 +163,8 @@ const LegacySections = () => {
 
   return (
     <div className="bg-slate-50 text-charcoal-black">
+      {part === 'skills' && (
+        <>
       {/* ========================================
           기술 스택 섹션 (Tech Stack Section)
           ======================================== */}
@@ -226,88 +217,17 @@ const LegacySections = () => {
         </div>
       </section>
 
-      {/* ========================================
-          주요 프로젝트 섹션 (Featured Projects Section)
-          ======================================== */}
-      {/*
-        주요 프로젝트를 카테고리별로 필터링하여 표시
-        - 탭 필터: ALL, Enterprise, Cross Platform, AI & Data
-        - 프로젝트 카드: 데스크톱 3열, 태블릿 2열, 모바일 1열 그리드
-        - 카드 확장 기능:
-          - 데스크톱: 호버 시 자동 확장 (hoveredProjectId)
-          - 모바일: 클릭 시 토글 확장 (expandedProjectId)
-        - 탭 전환: 부드러운 페이드 애니메이션 (0.25초, easeInOut)
-        - 개별 카드: 순차 애니메이션 없이 동시 등장
-      */}
-      <section id="projects" className="py-16 md:py-24 px-3 sm:px-4 md:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-
-          {/* 섹션 헤더 및 필터 탭 */}
-          <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 gap-6">
-            <div className="space-y-4">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 leading-[1.3]">{sections.projects.title}</h2>
-              <p className="text-slate-600">
-                {sections.projects.description}
-              </p>
-            </div>
-
-            {/* 프로젝트 카테고리 필터 탭 */}
-            <Tabs value={activeTab} onValueChange={(value) => {
-              setActiveTab(value);
-              setHoveredProjectId(null);
-              setExpandedProjectId(null);
-            }}>
-              <TabsList className="bg-slate-100 p-1 rounded-xl h-auto">
-                {categories.map(({ value: tab }) => (
-                  <TabsTrigger
-                    key={tab}
-                    value={tab}
-                    className="px-4 py-2 text-sm font-semibold rounded-lg capitalize data-[state=active]:bg-white data-[state=active]:text-sunset-gold data-[state=active]:shadow-sm data-[state=inactive]:text-slate-500 hover:text-slate-700"
-                  >
-                    {tabLabels[tab]}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          </div>
-
-          {/* 프로젝트 카드 그리드 */}
-          {/*
-            AnimatePresence: 탭 전환 시 부드러운 페이드 인/아웃 효과
-            - mode="wait": 이전 콘텐츠가 완전히 사라진 후 새 콘텐츠 표시
-          */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8"
-            >
-              {filteredProjects.map((project) => {
-                const isExpanded = hoveredProjectId === project.id || expandedProjectId === project.id;
-                return (
-                  <div key={project.id}>
-                    <ProjectCard
-                      project={project}
-                      isExpanded={isExpanded}
-                      onExpand={(nextExpanded) => {
-                        if (window.innerWidth < 768) {
-                          setExpandedProjectId(nextExpanded ? project.id : null);
-                          return;
-                        }
-                        setHoveredProjectId(nextExpanded ? project.id : null);
-                      }}
-                    />
-                  </div>
-                );
-              })}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </section>
-
+      <TechStackModal
+        isOpen={!!selectedStack}
+        onClose={() => setSelectedStack(null)}
+        stackName={selectedStack?.name || ''}
+        skills={selectedStack?.skills || []}
+        projects={selectedStack?.projects || []}
+      />
+        </>
+      )}
+      {part === 'history' && (
+        <>
       {/* ========================================
           프로젝트 이력 토글 버튼 (History Toggle Button)
           ======================================== */}
@@ -416,13 +336,8 @@ const LegacySections = () => {
           </motion.section>
         )}
       </AnimatePresence>
-      <TechStackModal
-        isOpen={!!selectedStack}
-        onClose={() => setSelectedStack(null)}
-        stackName={selectedStack?.name || ''}
-        skills={selectedStack?.skills || []}
-        projects={selectedStack?.projects || []}
-      />
+        </>
+      )}
     </div>
   );
 };

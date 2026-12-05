@@ -24,7 +24,6 @@ export interface Dictionary {
   projects: {
     filter: string
     count: (count: number) => string
-    openDetail: (title: string) => string
     client: string
     period: string
     category: string
@@ -68,8 +67,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     projects: {
       filter: '프로젝트 분류',
       count: (count) => `${count}건`,
-      openDetail: (title) => `${title} 상세 보기`,
-      client: '고객사',
+        client: '고객사',
       period: '기간',
       category: '분류',
       keyResults: '주요 성과',
@@ -110,8 +108,7 @@ const dictionaries: Record<Locale, Dictionary> = {
     projects: {
       filter: 'Project category',
       count: (count) => (count === 1 ? '1 project' : `${count} projects`),
-      openDetail: (title) => `View details for ${title}`,
-      client: 'Client',
+        client: 'Client',
       period: 'Period',
       category: 'Category',
       keyResults: 'Key results',
