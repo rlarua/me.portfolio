@@ -136,11 +136,11 @@
 | 필드명 | 타입 | 설명 | 비고 |
 | :--- | :--- | :--- | :--- |
 | `domain` | `string` | 서비스 도메인 | |
-| `title` | `string` | 문서 제목 | `index.html`의 `<title>`과 같은 값 |
+| `title` | `string` | 문서 제목 | 언어가 바뀌면 화면이 `document.title`에 반영. 한국어 값은 `index.html`의 `<title>`과 같게 유지 |
 | `gaId` | `string` | GA4 측정 ID | `index.html`의 gtag 스니펫과 같은 값 |
 | `favicon` | `string` | 파비콘 경로 | |
 
-`meta`는 값의 기록용입니다. `index.html`은 아직 이 파일을 읽지 않으므로 값을 바꿀 때는 두 곳을 함께 고쳐야 합니다.
+`title`을 뺀 나머지는 값의 기록용입니다. `index.html`은 이 파일을 읽지 않으므로 값을 바꿀 때는 `index.html`(제목, 메타 태그, JSON-LD, gtag 스니펫)도 함께 고쳐야 합니다.
 
 ### Segment 객체
 한 문장 안에서 일부만 강조할 때 쓰는 글 조각입니다.
@@ -162,5 +162,23 @@ npm run validate:data
 
 ---
 
+## 6. 영문 데이터 (`src/data/en/`)
+
+영어 화면은 `src/data/en/` 아래의 같은 이름 파일 네 개(`profile.json`, `projects.json`, `projectHistory.json`, `techStacks.json`)를 읽습니다. 구조는 한국어 원본과 완전히 같고, 값만 번역되어 있습니다.
+
+지켜야 할 규칙
+
+- **항목 수와 순서를 원본과 맞춥니다.** 화면은 프로젝트를 `id`와 배열 위치로 연결합니다. 순서가 어긋나면 영어 화면에서 다른 프로젝트가 열립니다.
+- 한/영이 같아야 하는 값(검증 스크립트가 강제): `id`, `category`, `iconType`, `icon`, `siteUrl`, `tags`, `skills`, `highlight`, `copyrightYear`, `github.url`, `email.address`, `meta.domain`, `meta.gaId`, `meta.favicon`.
+- `categories[].value`도 필터 값이므로 번역하지 않습니다(검증 스크립트는 확인하지 않습니다). `period`는 "현재" 같은 한국어 표기만 번역합니다.
+- `techStacks.json`의 `projects[]`(프로젝트 약칭)는 번역해도 됩니다. 스택과 프로젝트의 연결은 한국어 원본의 이름으로 찾은 뒤 위치로 잇기 때문입니다. 대신 배열 길이는 원본과 같아야 합니다.
+- 한국어 원본에 항목을 추가·삭제하면 영문 파일의 같은 위치에도 반영합니다.
+
+`npm run validate:data`는 영문 파일에도 같은 필수 필드·허용 값·건수 검사를 하고, 추가로 한/영의 구조 일치(키 구성, 값의 타입, 배열 길이, 위 목록의 값 일치)를 검사합니다.
+
+화면에 고정된 UI 문구(버튼 이름, 접근성 라벨, 건수 표기 등)는 데이터가 아니라 `src/lib/i18n.ts`의 사전에 있습니다.
+
+---
+
 ## 💡 팁: 아이콘 추가하기
-새로운 아이콘을 사용하려면 `src/lib/types.ts`의 `ICON_TYPES`와 `src/lib/iconMap.ts`에 `lucide-react` 아이콘을 등록하고, `scripts/validate-data.mjs`의 허용 목록에도 추가해야 합니다. 리뉴얼 전 화면(`src/App.jsx`)은 자체 `getIcon` 함수를 쓰므로, 그 화면이 남아 있는 동안에는 그쪽에도 등록합니다.
+새로운 아이콘을 사용하려면 `src/lib/types.ts`의 `ICON_TYPES`와 `src/lib/iconMap.ts`에 `lucide-react` 아이콘을 등록하고, `scripts/validate-data.mjs`의 허용 목록에도 추가해야 합니다.
