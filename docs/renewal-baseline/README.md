@@ -105,3 +105,54 @@ SEO
 
 - 섹션 앵커: 렌더된 DOM에 `#about`, `#skills`, `#projects`, `#contact`가 모두 존재합니다.
 - 페이지 구성 순서: 헤더 → Hero(지표 4개) → Technology Stack → Featured Projects(탭 4개, 카드 10개) → 전체 프로젝트 보기 → Engineering Philosophy → Contact → 푸터
+
+---
+
+# 리뉴얼 후 측정
+
+같은 조건(프리뷰 빌드 `http://localhost:4173/`, 스로틀링 없음)으로 2026-12-05에 `feat/portfolio-renewal` 브랜치를 다시 측정했습니다.
+
+## 스크린샷
+
+| 파일 | 뷰포트 | 테마 |
+| :--- | :--- | :--- |
+| `after-desktop-1280.png` | 1280 × 800, DPR 1, 전체 페이지 | 다크 |
+| `after-mobile-375.png` | 375 × 812, DPR 1, 모바일·터치 에뮬레이션, 전체 페이지 | 다크 |
+| `after-light-1280.png` | 1280 × 800, DPR 1, 첫 화면 | 라이트 |
+
+## Lighthouse 전후 비교
+
+| 범주 | 리뉴얼 전 | 리뉴얼 후 (모바일·다크) | 리뉴얼 후 (데스크톱·다크) | 리뉴얼 후 (라이트, 스냅샷) |
+| :--- | :---: | :---: | :---: | :---: |
+| Accessibility | 87 | 100 | 100 | 100 |
+| Best Practices | 100 | 100 | 100 | 100 |
+| SEO | 82 | 100 | 100 | 100 |
+| Performance (모바일) | 79 | 미측정 | — | — |
+
+- 리뉴얼 전 실패 항목 7건(`color-contrast`, `aria-valid-attr-value`, `heading-order`, `label-content-name-mismatch`, `landmark-one-main`, `meta-description`, `robots-txt`)은 모두 통과합니다.
+- **Performance 점수는 리뉴얼 후 측정하지 못했습니다.** Chrome DevTools MCP의 감사에는 이 범주가 없습니다. 베이스라인과 같은 방식으로 `npx lighthouse http://localhost:4173/ --only-categories=performance`를 실행해 채워야 합니다.
+
+## 성능 트레이스 전후 비교 (스로틀링 없음, 캐시 무시 새로고침)
+
+| 지표 | 모바일 375px 전 | 모바일 375px 후 | 데스크톱 1280px 전 | 데스크톱 1280px 후 |
+| :--- | :---: | :---: | :---: | :---: |
+| LCP | 1,466ms | 269ms | 1,033ms | 281ms |
+| CLS | 0.00 | 0.00 | 0.00 | 0.00 |
+
+- 모바일은 두 번 측정했고 첫 회는 LCP가 4,483ms였습니다. 렌더 차단 구간이 4.3초였던 것으로 보아 외부 CDN(jsdelivr)의 Pretendard 스타일시트 응답이 그 회차에만 늦었던 것으로 추정합니다(원인을 따로 확인하지는 않았습니다). 표에는 두 번째 값을 적었습니다.
+- 폰트 스타일시트는 여전히 렌더를 차단하는 외부 요청입니다. CDN이 느리면 첫 화면이 그만큼 늦어집니다.
+
+## 빌드 산출물 전후 비교
+
+| 파일 | 전 | 후 | 후 (gzip) |
+| :--- | ---: | ---: | ---: |
+| `dist/assets/index-*.js` | 429.97 kB | 329.35 kB | 103.51 kB |
+| `dist/assets/index-*.css` | 52.36 kB | 32.80 kB | — |
+
+framer-motion을 제거하고 애니메이션을 CSS로 옮긴 것이 JS 감소의 대부분입니다.
+
+## 그 밖의 확인
+
+- 뷰포트 375 / 768 / 1280 / 1440 × 다크·라이트 × 한국어·영어 16개 조합에서 가로 스크롤 없음, 콘솔 오류·경고 0건.
+- `prefers-reduced-motion: reduce`에서 애니메이션·전환 길이가 0.01ms로 줄고, 성과 숫자는 카운트업 없이 최종값을 바로 표시.
+- `npm run lint` 통과(리뉴얼 전 162건은 검사 대상에서 에이전트 도구 디렉토리를 제외해 해소).

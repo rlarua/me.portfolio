@@ -92,10 +92,17 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-fade-in: fade-in 0.25s var(--ease-editorial) both;
   --animate-rise-in: rise-in 0.35s var(--ease-editorial) both;
+  --animate-word-rise: word-rise 0.7s var(--ease-editorial) both;
 
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes word-rise {
+    from {
+      transform: translateY(110%);
     }
   }
 
@@ -166,6 +173,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

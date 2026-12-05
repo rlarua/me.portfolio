@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import ProjectDetailDialog from '@/components/features/ProjectDetailDialog'
 import SiteFooter from '@/components/layout/SiteFooter'
@@ -10,13 +10,21 @@ import PhilosophySection from '@/components/sections/PhilosophySection'
 import ProjectsSection from '@/components/sections/ProjectsSection'
 import TechStackSection from '@/components/sections/TechStackSection'
 import { useLanguage } from '@/lib/i18n'
+import { getPortfolioData } from '@/lib/portfolioData'
 import type { HistoryRef } from '@/lib/types'
 
 const MAIN_ID = 'main'
 
 /** 페이지 셸: 건너뛰기 링크 → header → main(섹션들) → footer. */
 const App = () => {
-  const { t } = useLanguage()
+  const { locale, t } = useLanguage()
+  const { meta } = getPortfolioData(locale).profile
+
+  // 문서 제목을 현재 언어에 맞춘다.
+  useEffect(() => {
+    document.title = meta.title
+  }, [meta.title])
+
   // 상세 뷰는 프로젝트 목록과 스택 섹션 양쪽에서 열 수 있어 여기서 상태를 든다.
   const [openProjectId, setOpenProjectId] = useState<number | null>(null)
   const projectTriggerRef = useRef<HTMLElement | null>(null)
