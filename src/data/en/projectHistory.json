@@ -96,6 +96,22 @@
                 "desc": "Stabilized the image analysis and photo printing service - SQL optimization, cloud migration from AWS to Azure, and a move to a serverless architecture",
                 "tech": "Java, Swift, PHP, Node.js, C#, MySQL, AWS/Azure Machine Learning, Serverless",
                 "iconType": "Database"
+            },
+            {
+                "title": "Artalleys",
+                "client": "Art commerce startup",
+                "period": "2019~2020",
+                "desc": "Full-stack architecture and development of an art commerce platform",
+                "tech": "Node.js, React.js, MySQL, Azure",
+                "iconType": "Layout"
+            },
+            {
+                "title": "Thermoelectric Power Generation System",
+                "client": "Major Korean steel and chemical conglomerates",
+                "period": "2019",
+                "desc": "Developed an eco-friendly thermoelectric power generation monitoring system - real-time UI for MPPT control status, voltage/current, and output telemetry",
+                "tech": "C#, WPF, TCP/IP, RS232",
+                "iconType": "Zap"
             }
         ]
     },
@@ -118,6 +134,14 @@
                 "desc": "Built a global real-time streaming platform - Azure-based social network, OpenGL video editing, real-time live broadcasting, and a C2C marketplace",
                 "tech": "Node.js, C#, Java, Swift, MySQL, MariaDB, NoSQL, OpenGL, MS Azure, RTMP, HLS, WebSocket",
                 "iconType": "Server"
+            },
+            {
+                "title": "Global Film Camera App (Rebuilding)",
+                "client": "AI-based image/camera service startup",
+                "period": "2017~2018",
+                "desc": "Collaborated on rebuilding a retro film camera app - OpenGL filter processing and mobile app architecture improvements",
+                "tech": "Swift, iOS, OpenGL",
+                "iconType": "Smartphone"
             },
             {
                 "title": "72CAST video commerce platform",

@@ -137,6 +137,12 @@ const HistorySection = ({ index, focusRef = null }: HistorySectionProps) => {
             </div>
           ))
         )}
+
+        {profile.sections.history.disclaimer ? (
+          <p className="mt-12 border-t border-border pt-6 text-small text-muted">
+            * {profile.sections.history.disclaimer}
+          </p>
+        ) : null}
       </Container>
     </section>
   )

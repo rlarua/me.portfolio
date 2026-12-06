@@ -44,11 +44,13 @@
         "name": "Frontend",
         "skills": [
           "React.js",
-          "PHP"
+          "PHP",
+          "Figma"
         ],
         "projects": [
           "AgentTeams",
           "ISH Platform",
+          "NIR Data Gathering",
           "PrinShare",
           "B9",
           "Love.ly",
@@ -161,7 +163,8 @@
           "Oracle",
           "MongoDB",
           "Redis",
-          "InfluxDB"
+          "InfluxDB",
+          "Realm"
         ],
         "projects": [
           "AgentTeams",
@@ -170,6 +173,7 @@
           "NIR Data Gathering",
           "Equipment Intelligence Platform",
           "Regional Public Health Information System",
+          "Retro Camera Service",
           "PrinShare",
           "B9",
           "Love.ly",
@@ -202,6 +206,17 @@
           "Retro Camera Service",
           "PrinShare"
         ]
+      },
+      {
+        "name": "AI Assisted",
+        "skills": [
+          "Claude",
+          "Gemini",
+          "AntiGravity"
+        ],
+        "projects": [
+          "AgentTeams"
+        ]
       }
     ]
   },
@@ -213,6 +228,7 @@
         "name": "Cloud",
         "skills": [
           "Azure",
+          "Azure Functions",
           "AWS",
           "Firebase",
           "Cloudflare Pages",

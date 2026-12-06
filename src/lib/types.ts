@@ -8,16 +8,24 @@ export const ICON_TYPES = ['Layout', 'Server', 'Database', 'Smartphone', 'Cpu', 
 export type IconType = (typeof ICON_TYPES)[number]
 
 // --- projects.json ---
+export interface ProjectVisual {
+  src: string
+  caption: string
+  description: string
+}
+
 export interface FeaturedProject {
   id: number
   title: string
   client: string
   period: string
   siteUrl?: string
+  demoUrl?: string
   tags: string[]
   description: string
   category: ProjectCategory
   keyResults: string[]
+  visuals?: ProjectVisual[]
 }
 
 // --- projectHistory.json ---
@@ -64,6 +72,7 @@ export interface Stat {
 export interface SectionCopy {
   title: string
   description: string
+  disclaimer?: string
 }
 
 export interface ProfileData {

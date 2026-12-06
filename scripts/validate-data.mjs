@@ -1,19 +1,20 @@
 // src/data/*.json 무결성 검사. 실행: npm run validate:data
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), '../src/data')
+const publicDir = resolve(dirname(fileURLToPath(import.meta.url)), '../public')
 const load = (name) => JSON.parse(readFileSync(resolve(dataDir, name), 'utf8'))
 
 const PROJECT_CATEGORIES = ['enterprise', 'mobile', 'ai']
 const ICON_TYPES = ['Layout', 'Server', 'Database', 'Smartphone', 'Cpu', 'Zap', 'Globe']
 const EXPECTED_COUNTS = {
   featuredProjects: 10,
-  historyProjects: 26,
+  historyProjects: 29,
   historyPhases: 4,
   stackCategories: 4,
-  stackGroups: 14,
+  stackGroups: 15,
 }
 
 const errors = []
@@ -53,6 +54,25 @@ projects.forEach((project, index) => {
   }
   if (project.siteUrl !== undefined && !/^https?:\/\//.test(project.siteUrl)) {
     errors.push(`${where}: siteUrl은 http(s) URL이어야 함`)
+  }
+  if (project.demoUrl !== undefined && !/^https?:\/\//.test(project.demoUrl)) {
+    errors.push(`${where}: demoUrl은 http(s) URL이어야 함`)
+  }
+  if (project.visuals !== undefined) {
+    if (!Array.isArray(project.visuals) || project.visuals.length === 0) {
+      errors.push(`${where}: visuals는 비어 있지 않은 배열이어야 함`)
+    } else {
+      project.visuals.forEach((visual, visualIndex) => {
+        const visualWhere = `${where}.visuals[${visualIndex}]`
+        requireText(visual, ['src', 'caption', 'description'], visualWhere)
+        if (isText(visual?.src)) {
+          const assetPath = resolve(publicDir, visual.src.replace(/^\/+/, ''))
+          if (!existsSync(assetPath)) {
+            errors.push(`${visualWhere}: 이미지 파일이 존재하지 않음 (${visual.src})`)
+          }
+        }
+      })
+    }
   }
 })
 
@@ -147,7 +167,7 @@ requireText(meta, ['domain', 'title', 'gaId', 'favicon'], 'profile.json meta')
 // --- 한/영 구조 일치 ---
 // 영문본은 한국어 원본과 같은 구조·순서·id여야 한다. 문자열 내용은 달라도 되지만 형태는 같아야 한다.
 const SAME_VALUE_KEYS = new Set([
-  'id', 'category', 'iconType', 'icon', 'siteUrl', 'tags', 'skills',
+  'id', 'category', 'iconType', 'icon', 'siteUrl', 'demoUrl', 'src', 'tags', 'skills',
   'url', 'address', 'gaId', 'domain', 'favicon', 'highlight', 'copyrightYear',
 ])
 const compareShape = (ko, en, where, key = '') => {

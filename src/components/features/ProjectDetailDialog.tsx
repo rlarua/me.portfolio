@@ -1,5 +1,5 @@
 import type { RefObject } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Play } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -69,13 +69,56 @@ const ProjectDetailDialog = ({ projectId, onClose, returnFocusRef }: ProjectDeta
             ))}
           </ul>
 
-          {project.siteUrl ? (
-            <Button asChild variant="primary" className="mt-10">
-              <a href={project.siteUrl} target="_blank" rel="noopener noreferrer">
-                {t.projects.visitSite}
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
-            </Button>
+          {project.visuals && project.visuals.length > 0 ? (
+            <>
+              <h3 className="mt-10 text-caption font-semibold text-muted uppercase">{t.projects.visuals}</h3>
+              <div className="mt-4 flex flex-col gap-5">
+                {project.visuals.map((visual) => (
+                  <figure key={visual.src} className="overflow-hidden rounded-box border border-border bg-surface">
+                    <a
+                      href={visual.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${visual.caption} — ${t.projects.openImage}`}
+                      className="block bg-white p-3 transition-opacity duration-200 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <img
+                        src={visual.src}
+                        alt={visual.caption}
+                        loading="lazy"
+                        className="mx-auto max-h-96 w-full object-contain"
+                      />
+                    </a>
+                    <figcaption className="border-t border-border px-4 py-3">
+                      <p className="text-small font-semibold text-ink">{visual.caption}</p>
+                      <p className="mt-1 text-small text-muted">{visual.description}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          ) : null}
+
+          {project.siteUrl || project.demoUrl ? (
+            <div className="mt-10 flex flex-wrap gap-3">
+              {project.siteUrl ? (
+                <Button asChild variant="primary">
+                  <a href={project.siteUrl} target="_blank" rel="noopener noreferrer">
+                    {t.projects.visitSite}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </Button>
+              ) : null}
+              {project.demoUrl ? (
+                <Button asChild variant={project.siteUrl ? 'outline' : 'primary'}>
+                  <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                    <Play className="size-4" aria-hidden="true" />
+                    {t.projects.watchDemo}
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </Button>
+              ) : null}
+            </div>
           ) : null}
         </DialogContent>
       ) : null}
