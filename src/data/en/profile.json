@@ -18,7 +18,7 @@
     {
       "label": "Service Availability",
       "value": "99.9%",
-      "desc": "High-availability (HA) architecture design"
+      "desc": "24/7 uninterrupted & high-availability (HA) architecture"
     },
     {
       "label": "Platform Delivery",
@@ -28,11 +28,11 @@
     {
       "label": "Data Processing Optimization",
       "value": "4M+",
-      "desc": "Large-scale real-time data streaming design"
+      "desc": "4M+ events/hour streaming across 100 devices"
     },
     {
       "label": "AI Accuracy",
-      "value": "99.2%",
+      "value": "99.5%",
       "desc": "Deep learning-based image analysis and pattern recognition"
     }
   ],
@@ -53,7 +53,8 @@
     },
     "history": {
       "title": "Complete Project History",
-      "description": "The full project history from 2006 to the present, in chronological order."
+      "description": "The full project history from 2006 to the present, in chronological order.",
+      "disclaimer": "Technical details in this portfolio have been generalized and abstracted for public disclosure in consideration of security and confidentiality."
     }
   },
   "categories": [

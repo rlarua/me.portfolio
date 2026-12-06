@@ -66,9 +66,27 @@
         "description": "Designed the 3-tier system architecture and developed the API and web servers for a metadata management system built on manufacturing domain knowledge (CDD/ecl@ss).",
         "category": "enterprise",
         "keyResults": [
-            "Built a metadata registry based on ISO/IEC standards",
-            "Established data integration and interoperability across heterogeneous systems",
-            "Reduced master data management effort by automating Semantic ID mapping"
+            "Built an ISO/IEC-based metadata registry and designed the CDD/ecl@ss Property–SMC–SM hierarchy",
+            "Containerized and operated a Docker 3-tier architecture (React/Nginx, .NET Core, PostgreSQL)",
+            "Applied React dynamic routing/code splitting and automated Semantic ID mapping to reduce master data effort",
+            "Established data integration and interoperability across heterogeneous systems"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/ish-3tier-architecture.png",
+                "caption": "Containerized 3-Tier Architecture on Docker",
+                "description": "Isolates the public-facing React/Nginx layer (public_net) from the internal .NET 8 API, file server, and PostgreSQL (app_net_internal) at the network level to secure data and keep deployments reproducible."
+            },
+            {
+                "src": "/images/projects/ish-api-architecture.png",
+                "caption": "API System Architecture (Controllers → Providers → PostgreSQL)",
+                "description": "Separates responsibilities into Controller, Provider, and RDBProvider layers with shared BaseController/Npgsql abstractions so dozens of metadata CRUD domains can be extended consistently."
+            },
+            {
+                "src": "/images/projects/ish-dynamic-routing.png",
+                "caption": "Dynamic Routing & Code Splitting Flow",
+                "description": "To reduce initial bundle load in a menu-heavy enterprise web app, pages are auto-discovered via require.context and lazy-loaded on demand with React.lazy and Suspense."
+            }
         ]
     },
     {
@@ -85,9 +103,22 @@
         "description": "Automated the manual collection and management of NIR analysis data in a bio process by introducing Modbus-based standardization, real-time collection, and database history tracking, eliminating user input errors.",
         "category": "enterprise",
         "keyResults": [
-            "Greatly reduced data collection and management time compared with manual entry",
-            "Implemented stable Modbus communication with 3-second polling",
-            "Kept the system extensible for AI analysis integration"
+            "Greatly reduced data collection time and eliminated manual input errors",
+            "Proactively designed the high-contrast industrial UI in Figma to meet a tight schedule",
+            "Implemented stable 3-second polling Modbus RTU communication extensible to AI analytics",
+            "Ensured data integrity through admin authentication and an Audit Trail"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/nir-modbus-sequence.png",
+                "caption": "Modbus Data Acquisition Sequence Diagram (3-second Polling)",
+                "description": "To eliminate omissions and typos from manual logging, this protocol triggers measurement (1→0), polls device status every 3 seconds, and automatically stores readings upon completion."
+            },
+            {
+                "src": "/images/projects/nir-class-diagram.png",
+                "caption": "NIR Data Gathering Class Diagram",
+                "description": "Decouples hardware communication (ModbusProvider) and DB persistence (RDBProvider) from the UI (MainWindow) so new tank or product scenarios can be added without touching device logic."
+            }
         ]
     },
     {
@@ -102,14 +133,21 @@
             "InfluxDB",
             "MariaDB"
         ],
-        "description": "Built a platform unifying real-time and historical equipment data using a Global–Local distributed structure and a TSDB-based design, achieving throughput of 40,000+ events per hour.",
+        "description": "Built a platform unifying real-time and historical equipment data using a Global–Local distributed structure and a TSDB-based design, achieving throughput of 4M+ events per hour across 100 devices (40,000+ per device).",
         "category": "enterprise",
         "keyResults": [
-            "Established a stable Global/Local distributed architecture",
-            "Enterprise-grade platform design",
-            "Designed and developed equipment data collection, analysis, and monitoring",
-            "Designed and developed MQTT-based high-volume data processing",
-            "Completed design and development within 3 months"
+            "Took sole ownership of a project turned down by an internal R&D lab and delivered all modules within 3 months",
+            "Established a stable Global–Local distributed collection architecture",
+            "Designed MQTT and TSDB high-volume processing for 4M+ events/hour across 100 devices (40K+/device)",
+            "Built an enterprise platform unifying equipment data collection, analysis, and monitoring"
+        ],
+        "demoUrl": "https://www.youtube.com/watch?v=K60SW2B4CSc",
+        "visuals": [
+            {
+                "src": "/images/projects/equipment-architecture.png",
+                "caption": "Global–Local Distributed Equipment Intelligence Platform Architecture",
+                "description": "To handle 4M+ hourly time-series, alarm, and video events across 100 devices without data loss, edge nodes normalize and persist locally to TSDB before asynchronously syncing to the central server via MQTT/FTP."
+            }
         ]
     },
     {
@@ -126,9 +164,26 @@
         "description": "Designed and developed an AI module that detects improperly loaded cargo for the fixed axle load scale system. Built the training server and implemented the model retraining pipeline (VGG16, ResNet, Xception).",
         "category": "ai",
         "keyResults": [
-            "Achieved 99.52% accuracy in vehicle classification and improper-load detection",
-            "Integrated reliably with the legacy environment through a Shared Memory-based design",
+            "Achieved 99.52% accuracy in vehicle classification and improper-load detection (Xception CNN)",
+            "Integrated reliably with the legacy environment through a high-speed Shared Memory design",
             "Secured operational scalability by separating out the model retraining server"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/ai-svr-accuracy.png",
+                "caption": "CNN Backbone Accuracy Comparison (VGG16 · ResNet34 · ResNet50 · Xception)",
+                "description": "Quantitative benchmark across four CNN backbones on real highway data, showing why Xception (99.52% accuracy) was selected as the production model."
+            },
+            {
+                "src": "/images/projects/ai-svr-sequence.png",
+                "caption": "SVR_AI Shared Memory Integration Sequence Diagram",
+                "description": "To add AI inference to a legacy scale system where network APIs were impractical, the C# WinForm app exchanges image paths, results, and health codes with the Python TensorFlow engine over Shared Memory."
+            },
+            {
+                "src": "/images/projects/ai-svr-gradcam.jpg",
+                "caption": "Xception Improper-Load Detection Grad-CAM Visualization",
+                "description": "Grad-CAM verification confirming that the model focuses on the actual cargo bed rather than background artifacts, supporting operational trust in the field."
+            }
         ]
     },
     {
@@ -146,9 +201,21 @@
         "description": "An AI filter camera app that reinterprets the feel of film cameras. Proposed the new service and led the entire process, from UI/UX design and server setup to app development.",
         "category": "mobile",
         "keyResults": [
-            "Built an OpenGL-based image processing pipeline",
-            "Launched and operated the iOS service",
-            "Reached 1.2K MAU shortly after launch"
+            "Built an image processing pipeline: Firebase ML metadata extraction → OpenGL filters → Realm local storage",
+            "Designed 90-day film aging and Soup calibration curves to recreate analog film development",
+            "Launched and operated the iOS service, reaching 1.2K MAU shortly after launch"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/retro-camera-pipeline.png",
+                "caption": "Image Processing Pipeline (Firebase ML · OpenGL · Realm)",
+                "description": "An on-device-centered pipeline that combines captured RAW images with Firebase ML scene metadata to compute time/keyword filter parameters, applies OpenGL GPU shaders, and stores results in Realm."
+            },
+            {
+                "src": "/images/projects/retro-camera-filter-curve.png",
+                "caption": "Film Aging & Soup Filter Calibration Curves (up to 90 days)",
+                "description": "Mathematically models non-linear Aging and Soup calibration curves over a 90-day window to recreate the color shift of real analog film developing over time."
+            }
         ]
     },
     {
@@ -167,9 +234,21 @@
         "description": "For an image analysis-based O2O photo printing service, removed the upload bottleneck and advanced the geofencing- and keyword-based ad matching algorithm.",
         "category": "ai",
         "keyResults": [
-            "Removed the image analysis bottleneck with parallel processing and a Redis cache",
-            "Advanced ad matching based on geofencing and image keywords",
-            "Refined ad matching by filtering the analyzed keywords"
+            "Moved image analysis from print-request time to parallel upload-time processing with a Redis cache",
+            "Established 3-tier ad matching: confidence (≥65%) filtering → geofencing (EXIF/GPS/LBS) → weighted scoring → fallback ads",
+            "Completed government-funded R&D enhancement on a serverless Azure Function architecture"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/prinshare-architecture.png",
+                "caption": "Server Architecture with Azure Function, Amazon Rekognition & Redis Cache",
+                "description": "To solve analysis bottlenecks and data loss at print-request time, workloads were offloaded to a Message Queue + serverless Azure Function workers with analysis results cached in Redis."
+            },
+            {
+                "src": "/images/projects/prinshare-parallel-sequence.png",
+                "caption": "Parallel Upload-Time Image Analysis Sequence Diagram",
+                "description": "Runs label, face, text, and celebrity detection asynchronously in parallel as soon as 24 photos are uploaded, eliminating wait times when users submit print orders."
+            }
         ]
     },
     {
@@ -191,8 +270,17 @@
         "description": "A live streaming platform specialized in pet content. Combined the technology accumulated at a global-service startup to build a complete platform for the Korean market.",
         "category": "mobile",
         "keyResults": [
-            "Launched and operated the service on iOS and Android simultaneously",
+            "Designed RTMP/HLS origin–edge streaming, DVR, and real-time chat distributed architecture",
+            "Launched on iOS and Android simultaneously and partnered with a major Korean media company",
             "Applied short-form-based interaction UI/UX"
+        ],
+        "demoUrl": "https://www.youtube.com/watch?v=bPybk609IVg",
+        "visuals": [
+            {
+                "src": "/images/projects/b9-streaming-architecture.png",
+                "caption": "RTMP/HLS Live Streaming, Commerce & Chat Distributed Architecture",
+                "description": "Isolates live streaming (Nimble Streamer RTMP Origin–Edge + CDN HLS), real-time chat (Node.js/MongoDB/Redis), commerce APIs (L4 load-balanced), and DVR recording (FFMPEG) into independent services to contain traffic spikes and faults."
+            }
         ]
     },
     {
@@ -209,9 +297,21 @@
         "description": "Built the measurement, judgment, and control software for on-site operation of fixed axle load scales. A public infrastructure measurement system designed for 24/365 uninterrupted operation.",
         "category": "enterprise",
         "keyResults": [
-            "Productized the measurement, judgment, and reporting flow to on-site operating standards",
-            "Met quality and performance evaluation test criteria",
-            "Designed and developed for 24/365 uninterrupted operation"
+            "Productized on-site measurement, judgment, and reporting flows and passed quality/performance evaluation tests",
+            "Designed an interface-based abstraction (IDeviceBehavior) and event/exception contract model for device extensibility",
+            "Designed and built a public infrastructure measurement system for 24/365 uninterrupted operation"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/wim-class-diagram.png",
+                "caption": "Interface-Based Abstraction Class Diagram (IDeviceBehavior)",
+                "description": "Abstracts hardware dependencies behind BaseCommunication and IDeviceBehavior interfaces so site-specific load cells, I/O boards, and serial devices can be swapped without modifying core logic."
+            },
+            {
+                "src": "/images/projects/wim-event-model.png",
+                "caption": "Device Event Model (Message / Exception Handling)",
+                "description": "Standardizes all device messages and faults under a unified Event contract (MessageArgs/ExceptionArgs) so hardware communication errors never halt a 24/365 public infrastructure system."
+            }
         ]
     }
 ]

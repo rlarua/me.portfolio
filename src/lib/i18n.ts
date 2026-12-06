@@ -29,7 +29,14 @@ export interface Dictionary {
     category: string
     keyResults: string
     tags: string
+    visuals: string
+    openImage: string
     visitSite: string
+    watchDemo: string
+    viewDetails: string
+    diagramCount: (count: number) => string
+    demoAvailable: string
+    siteAvailable: string
   }
   stacks: {
     groupCount: (count: number) => string
@@ -72,7 +79,14 @@ const dictionaries: Record<Locale, Dictionary> = {
       category: '분류',
       keyResults: '주요 성과',
       tags: '기술 스택',
+      visuals: '아키텍처 & 시각 자료',
+      openImage: '원본 이미지 새 탭에서 보기',
       visitSite: '사이트 열기',
+      watchDemo: '데모 영상 보기',
+      viewDetails: '상세 보기',
+      diagramCount: (count) => `다이어그램 ${count}`,
+      demoAvailable: '데모 영상',
+      siteAvailable: '라이브 사이트',
     },
     stacks: {
       groupCount: (count) => `${count}개 그룹`,
@@ -113,7 +127,14 @@ const dictionaries: Record<Locale, Dictionary> = {
       category: 'Category',
       keyResults: 'Key results',
       tags: 'Tech stack',
+      visuals: 'Architecture & visuals',
+      openImage: 'Open full-size image in new tab',
       visitSite: 'Visit site',
+      watchDemo: 'Watch demo',
+      viewDetails: 'View details',
+      diagramCount: (count) => (count === 1 ? '1 diagram' : `${count} diagrams`),
+      demoAvailable: 'Demo video',
+      siteAvailable: 'Live site',
     },
     stacks: {
       groupCount: (count) => (count === 1 ? '1 group' : `${count} groups`),

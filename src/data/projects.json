@@ -66,9 +66,27 @@
         "description": "제조 현장 도메인(CDD/ecl@ss) 지식 기반 메타데이터 관리 시스템의 시스템 아키텍처(3-Tier) 설계 및 API·WEB 서버 개발.",
         "category": "enterprise",
         "keyResults": [
-            "ISO/IEC 표준 기반 메타데이터 레지스트리 구축",
-            "이기종 시스템 간 데이터 통합 및 상호운용성 체계 정립",
-            "Semantic ID 매핑 자동화로 기준 정보 관리 공수 단축"
+            "ISO/IEC 표준 기반 메타데이터 레지스트리 및 CDD/ecl@ss 기반 Property–SMC–SM 계층 구조 설계",
+            "Docker 기반 3-Tier 컨테이너 아키텍처(React/Nginx, .NET Core, PostgreSQL) 구축·운영",
+            "React 동적 라우팅·코드 스플리팅 적용 및 Semantic ID 매핑 자동화로 기준 정보 관리 공수 단축",
+            "이기종 시스템 간 데이터 통합 및 상호운용성 체계 정립"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/ish-3tier-architecture.png",
+                "caption": "Docker 기반 Containerized 3-Tier 아키텍처",
+                "description": "외부 공개망(public_net)의 React/Nginx와 내부망(app_net_internal)의 .NET 8 API·파일서버·PostgreSQL을 네트워크 레벨로 격리해 보안성과 배포 재현성을 동시에 확보한 구조입니다."
+            },
+            {
+                "src": "/images/projects/ish-api-architecture.png",
+                "caption": "API System Architecture (Controllers → Providers → PostgreSQL)",
+                "description": "Controller–Provider–RDBProvider 3계층으로 역할을 분리하고 공통 BaseController/Npgsql 추상화를 적용해, 수십 종의 메타데이터 CRUD를 일관되게 확장·유지보수할 수 있게 설계했습니다."
+            },
+            {
+                "src": "/images/projects/ish-dynamic-routing.png",
+                "caption": "Dynamic Routing & Code Splitting Flow",
+                "description": "메뉴가 많은 엔터프라이즈 웹의 초기 로딩 지연을 줄이기 위해, require.context와 React.lazy/Suspense로 페이지 컴포넌트를 자동 스캔하고 요청 시점에만 지연 로딩하도록 구성했습니다."
+            }
         ]
     },
     {
@@ -85,9 +103,22 @@
         "description": "Modbus 기반 표준화와 실시간 수집·DB 이력 관리를 도입해, 바이오 공정 NIR 분석 데이터의 수동 수집·관리를 자동화하고 사용자 입력 오류 제거.",
         "category": "enterprise",
         "keyResults": [
-            "수기 대비 데이터 수집·관리 시간 대폭 단축",
-            "3초 Polling 기반 안정적 Modbus 통신 구현",
-            "AI 분석 연동 확장성 확보"
+            "수기 대비 데이터 수집·관리 시간 대폭 단축 및 입력 오류 제거",
+            "일정 단축을 위해 High-Contrast 산업용 UI를 Figma로 직접 설계·주도",
+            "3초 Polling 기반 안정적 Modbus RTU 통신 및 AI 분석 연동 확장성 확보",
+            "관리자 인증 및 Audit Trail 기반 데이터 무결성 보장"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/nir-modbus-sequence.png",
+                "caption": "Modbus 데이터 획득 시퀀스 다이어그램 (3초 Polling 기반)",
+                "description": "수동 기록 시 발생하던 입력 누락과 오기를 없애기 위해, 측정 요청 트리거(1→0) 후 3초 주기로 장비 상태를 폴링하고 완료 즉시 측정값을 자동 수집·저장하는 프로토콜 흐름을 정의했습니다."
+            },
+            {
+                "src": "/images/projects/nir-class-diagram.png",
+                "caption": "NIR Data Gathering 클래스 다이어그램",
+                "description": "하드웨어 통신(ModbusProvider)과 DB 영속화(RDBProvider)를 UI(MainWindow)에서 분리해, 공정별 탱크·제품 시나리오가 추가되어도 통신 로직을 건드리지 않고 확장할 수 있게 설계했습니다."
+            }
         ]
     },
     {
@@ -102,14 +133,21 @@
             "InfluxDB",
             "MariaDB"
         ],
-        "description": "Global–Local 분산 구조와 TSDB 기반 설계를 적용해 설비 데이터 실시간·이력 통합 플랫폼을 구축하고, 시간당 4만 건+ 이벤트 처리 성능을 확보.",
+        "description": "Global–Local 분산 구조와 TSDB 기반 설계를 적용해 설비 데이터 실시간·이력 통합 플랫폼을 구축하고, 장비 100대 기준 시간당 400만+ 이벤트(대당 4만+) 처리 성능을 확보.",
         "category": "enterprise",
         "keyResults": [
-            "안정적인 Global/Local 분산 아키텍처 확립",
-            "엔터프라이즈급 플랫폼 설계",
-            "설비 데이터 수집·분석·모니터링 설계·개발",
-            "MQTT 기반 대용량 데이터 처리 설계·개발",
-            "3개월 내 설계/개발 완료"
+            "내부 연구소 반려 프로젝트를 단독 수임해 3개월 내 전 모듈 설계·개발 완료",
+            "안정적인 Global–Local 분산 수집 아키텍처 확립",
+            "장비 100대 기준 시간당 400만+ 이벤트(대당 4만+)를 고려한 MQTT·TSDB 대용량 처리 설계",
+            "설비 데이터 수집·분석·모니터링 통합 엔터프라이즈 플랫폼 구축"
+        ],
+        "demoUrl": "https://www.youtube.com/watch?v=K60SW2B4CSc",
+        "visuals": [
+            {
+                "src": "/images/projects/equipment-architecture.png",
+                "caption": "Global–Local 분산 수집 기반 설비지능화 플랫폼 아키텍처",
+                "description": "장비 100대에서 발생하는 시간당 400만+ 시계열·알람·영상 이벤트를 유실 없이 처리하기 위해, 현장(Local)에서 먼저 정규화·로컬 TSDB 적재 후 MQTT/FTP로 중앙(Global) 서버와 비동기 동기화하는 분산 구조를 설계했습니다."
+            }
         ]
     },
     {
@@ -126,9 +164,26 @@
         "description": "고정식 축중기 시스템용 적재불량 단속 AI 모듈 설계 및 개발. 학습 서버 구축 및 모델 재학습 파이프라인 구현(VGG16, ResNet, Xception)",
         "category": "ai",
         "keyResults": [
-            "차종 분류 및 적재불량 판별 정확도 99.52% 달성",
-            "Shared Memory 기반 설계로 레거시 환경과의 안정적 연계",
+            "차종 분류 및 적재불량 판별 정확도 99.52% 달성 (Xception 기반 CNN)",
+            "Shared Memory 기반 설계로 레거시 환경과의 안정적 고속 연계",
             "모델 재학습 서버 분리 구축을 통한 운영 확장성 확보"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/ai-svr-accuracy.png",
+                "caption": "CNN 백본별 정확도 비교 그래프 (VGG16 · ResNet34 · ResNet50 · Xception)",
+                "description": "실제 도로 현장 데이터로 4종의 CNN 백본을 정량 벤치마크한 결과로, 가장 높은 99.52% 정확도를 기록한 Xception을 최종 운영 모델로 선정한 근거입니다."
+            },
+            {
+                "src": "/images/projects/ai-svr-sequence.png",
+                "caption": "SVR_AI 모듈 Shared Memory 연동 시퀀스 다이어그램",
+                "description": "네트워크 API 도입이 어려운 레거시 축중기 시스템에 AI 추론을 붙이기 위해, C# WinForm과 Python TensorFlow 엔진 사이를 File Mapping(Shared Memory)으로 고속 연동하고 장애 상태 코드를 교환하도록 설계했습니다."
+            },
+            {
+                "src": "/images/projects/ai-svr-gradcam.jpg",
+                "caption": "Xception 적재불량 판별 Grad-CAM 시각화 결과",
+                "description": "모델이 배경이 아닌 실제 화물 적재 영역에 집중해 판별하고 있음을 검증한 Grad-CAM 결과로, 현장 운영 신뢰도를 입증하는 데 활용했습니다."
+            }
         ]
     },
     {
@@ -146,9 +201,21 @@
         "description": "필름 카메라 감성을 재해석한 AI 필터 카메라 앱으로, 신규 서비스를 직접 제안하고 UI/UX 설계부터 서버 구성, 앱 개발까지 전 과정을 주도.",
         "category": "mobile",
         "keyResults": [
-            "OpenGL 기반 이미지 처리 파이프라인 구축",
-            "iOS 서비스 런칭 및 운영",
-            "출시 초기 MAU 1.2K 달성"
+            "Firebase ML 메타데이터 추출 → OpenGL 필터 → Realm 로컬 저장 파이프라인 구축",
+            "최대 90일 필름 에이징 및 Soup 보정 곡선 설계로 아날로그 현상감 구현",
+            "iOS 서비스 런칭 및 운영, 출시 초기 MAU 1.2K 달성"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/retro-camera-pipeline.png",
+                "caption": "Firebase ML · OpenGL · Realm 이미지 처리 파이프라인",
+                "description": "촬영 직후 RAW 이미지와 Firebase ML로 추출한 장면 메타데이터를 결합해 시간·키워드별 보정값을 계산하고, OpenGL GPU 필터 처리 후 Realm에 로컬 저장하는 온디바이스 중심 파이프라인입니다."
+            },
+            {
+                "src": "/images/projects/retro-camera-filter-curve.png",
+                "caption": "필름 현상 시점(최대 90일)에 따른 에이징·Soup 필터 보정값 곡선",
+                "description": "실제 아날로그 필름이 시간이 지날수록 변색되는 감성을 수학적으로 재현하기 위해, 최대 90일 구간에서 비선형 Aging·Soup 보정 곡선을 직접 모델링해 필터 파라미터에 반영했습니다."
+            }
         ]
     },
     {
@@ -167,9 +234,21 @@
         "description": "이미지 분석 기반 O2O 인화 서비스에서 업로드 병목을 제거하고, 지오펜싱·키워드 기반 광고 매칭 알고리즘을 고도화.",
         "category": "ai",
         "keyResults": [
-            "병렬 처리 + Redis 캐시로 이미지 분석 병목 제거",
-            "지오펜싱·이미지 키워드 기반 광고 매칭 고도화",
-            "분석된 키워드 필터링으로 광고 매칭 정교화"
+            "인화 신청 단계 분석을 업로드 단계 병렬 분석 + Redis 캐시 구조로 전환해 병목 제거",
+            "검출 신뢰도(≥65%) 키워드 필터링 → 1차 지오펜싱(EXIF/GPS/LBS) → 2차 가중치 스코어링 → 기본 광고 매칭 체계 정립",
+            "Azure Function 기반 서버리스 아키텍처로 정부과제 고도화 완료"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/prinshare-architecture.png",
+                "caption": "Azure Function · Amazon Rekognition · Redis 캐시 레이어 서버 아키텍처",
+                "description": "인화 신청 시점에 분석이 몰려 지연과 데이터 유실이 발생하던 문제를 해결하기 위해, Message Queue + Azure Function 서버리스 워커로 분석을 분산하고 결과를 Redis에 캐싱하는 구조로 재설계했습니다."
+            },
+            {
+                "src": "/images/projects/prinshare-parallel-sequence.png",
+                "caption": "업로드 단계 병렬 이미지 분석 시퀀스 다이어그램",
+                "description": "사진 24장을 업로드하는 즉시 라벨·얼굴·텍스트·유명인 인식을 비동기 병렬 처리로 선행 실행해, 사용자가 인화를 신청할 때 대기 시간 없이 즉시 광고 매칭이 완료되도록 개선한 흐름입니다."
+            }
         ]
     },
     {
@@ -191,8 +270,17 @@
         "description": "반려동물 콘텐츠 특화 라이브 스트리밍 플랫폼. 글로벌 서비스 스타트업에서 축적된 기술을 통합하여 국내 시장용 완성형 플랫폼 구축.",
         "category": "mobile",
         "keyResults": [
-            "iOS/Android 동시 서비스 런칭 및 운영",
+            "RTMP/HLS Origin–Edge 스트리밍 및 DVR·실시간 채팅 분산 아키텍처 설계",
+            "iOS/Android 동시 서비스 런칭 및 국내 대형 미디어사 업무 제휴",
             "숏폼 기반 인터랙션 UI/UX 적용"
+        ],
+        "demoUrl": "https://www.youtube.com/watch?v=bPybk609IVg",
+        "visuals": [
+            {
+                "src": "/images/projects/b9-streaming-architecture.png",
+                "caption": "RTMP/HLS 실시간 스트리밍 & 커머스·채팅 분산 서비스 아키텍처",
+                "description": "라이브 방송(Nimble Streamer RTMP Origin–Edge + CDN HLS), 실시간 채팅(Node.js/MongoDB/Redis), 커머스 API(L4 부하분산), DVR 녹화(FFMPEG)를 독립 서비스로 분리해 동시 접속 트래픽과 장애 전파를 격리한 구조입니다."
+            }
         ]
     },
     {
@@ -209,9 +297,21 @@
         "description": "고정식 축중기 현장 운영을 위한 계측·판정·관제 소프트웨어 구축. 24/365 무중단 운영을 전제로 설계된 공공 인프라 계측 시스템.",
         "category": "enterprise",
         "keyResults": [
-            "현장 운영 기준의 계측/판정/리포트 흐름 제품화",
-            "품질·성능 평가시험 기준 충족",
-            "24/365 무중단 운영 전제 설계/개발"
+            "현장 운영 기준의 계측/판정/리포트 흐름 제품화 및 품질·성능 평가시험 통과",
+            "유연한 장치 확장을 위한 인터페이스(IDeviceBehavior) 기반 추상화 및 이벤트/예외 모델 설계",
+            "24/365 무중단 운영을 전제로 한 공공 인프라 계측 시스템 설계·개발"
+        ],
+        "visuals": [
+            {
+                "src": "/images/projects/wim-class-diagram.png",
+                "caption": "장치 확장을 위한 인터페이스(IDeviceBehavior) 기반 추상화 클래스 다이어그램",
+                "description": "현장마다 다른 계측 센서·I/O 보드·시리얼 장비를 코어 로직 수정 없이 교체할 수 있도록, BaseCommunication과 IDeviceBehavior 인터페이스 계층으로 하드웨어 의존성을 추상화했습니다."
+            },
+            {
+                "src": "/images/projects/wim-event-model.png",
+                "caption": "Device Event Model (Message / Exception Handling)",
+                "description": "24/365 무중단 공공 인프라에서 장비 통신 오류나 예외가 전체 시스템을 멈추지 않도록, 모든 장치 메시지·예외를 표준 Event 계약(MessageArgs/ExceptionArgs)으로 통합 처리하도록 설계했습니다."
+            }
         ]
     }
 ]
