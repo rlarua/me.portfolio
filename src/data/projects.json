@@ -14,17 +14,54 @@
             "Prisma",
             "Tailwind CSS",
             "Node.js",
+            "Electron",
+            "Redis",
+            "MCP",
             "Cloudflare Pages",
             "Railway"
         ],
-        "description": "AI 코딩 에이전트를 팀 단위로 운영하는 오케스트레이션 플랫폼. 인간이 작업을 시작하고 검수하며, 그 사이의 계획과 실행은 AI가 담당하는 Human-in-the-Loop 아키텍처를 구현. Web 대시보드, REST API, CLI, Runner(데몬) 4개 워크스페이스로 구성된 모노레포 구조.",
+        "description": "AI 코딩 에이전트를 팀 단위로 운영하는 오케스트레이션 플랫폼. 인간이 작업을 시작하고 검수하며, 그 사이의 계획과 실행은 AI가 담당하는 Human-in-the-Loop 아키텍처를 구현. Web 대시보드·포털, REST API, CLI(MCP 서버 내장), Runner(데몬), Electron 데스크톱 앱, 문서 사이트와 공유 패키지로 구성된 pnpm·Turborepo 모노레포 구조.",
         "category": "ai",
         "keyResults": [
-            "Web + API + CLI + Runner 4개 워크스페이스 모노레포 설계 및 풀스택 단독 개발",
+            "API·Web·Portal·CLI·Runner·Desktop·Docs 7개 워크스페이스와 공유 패키지 7종의 모노레포를 설계하고 풀스택 단독 개발 (2026.02 이후 3,900+ 커밋)",
             "플랜 → 실행 → 완료보고서 라이프사이클 기반 AI 에이전트 작업 관리 시스템 구축",
-            "Claude Code, Codex, Gemini CLI, OpenCode 등 멀티 에이전트 러너 통합",
-            "CLI(@agentteams/cli) 및 Runner(@agentteams/runner) npm 패키지 배포 자동화",
-            "Supabase PostgreSQL + Prisma ORM 기반 데이터 모델링 및 마이그레이션 운영"
+            "Claude Code, Codex, OpenCode, Cursor CLI, Copilot CLI, Antigravity 등 10종 이상의 에이전트 엔진을 Runner에 통합",
+            "CLI에 MCP 서버를 내장해 에이전트가 플랜·컨벤션·완료보고서를 도구로 직접 조회·작성하도록 연동",
+            "GitHub·GitLab·Bitbucket·Linear·Sentry 연동과 코드 리뷰·포스트모템·러너 스케줄 등 협업 기능 확장",
+            "macOS/Windows용 Electron 데스크톱 앱, 한/영 다국어 Web·포털, Nextra 기반 문서 사이트 구축",
+            "CLI(@agentteams/cli) 및 Runner(@agentteams/runner) npm 패키지 배포 자동화 및 지속 릴리스",
+            "Prisma 모델 90+·마이그레이션 270+ 규모의 PostgreSQL 데이터 모델 운영, 테스트 파일 1,000+로 회귀 검증 체계 유지"
+        ]
+    },
+    {
+        "id": 11,
+        "title": "의료인 단체 차세대 통합 플랫폼",
+        "client": "국내 대표 의료인 단체",
+        "period": "2026.03 - 현재",
+        "tags": [
+            "TypeScript",
+            "NestJS",
+            "GraphQL",
+            "Next.js",
+            "React",
+            "PostgreSQL",
+            "MongoDB",
+            "Redis",
+            "Kubernetes",
+            "OpenTofu",
+            "AWS",
+            "Argo CD",
+            "Jenkins"
+        ],
+        "description": "의료인 단체의 홈페이지·회원 포털, 중앙 관리자, 연수교육(LMS), 면허신고, 설문 등을 하나로 통합하는 차세대 플랫폼 재구축 프로젝트. NestJS(Fastify)·GraphQL 모듈러 모놀리스 백엔드와 Next.js 멀티 앱 프론트엔드, AWS 상의 Kubernetes 인프라로 구성되며, 도메인 개발과 인프라(IaC·CI/CD) 구축을 함께 담당.",
+        "category": "enterprise",
+        "keyResults": [
+            "Classic ASP·MS-SQL 기반 레거시(ASP 파일 2,300여 개)를 NestJS·Next.js 기반으로 재구축하는 30명+ 규모 프로젝트에 참여",
+            "면허신고, 연수교육(LMS), 관리자 콘텐츠, 설문, 회비 등 핵심 도메인의 GraphQL API와 관리자·회원 화면 개발",
+            "OIDC 기반 인증 연동과 MongoDB 필드 수준 암호화 공통 모듈 개발",
+            "AWS 상의 Kubernetes 클러스터(kops)와 OpenTofu IaC를 단독 구축하고, Jenkins·Argo CD 기반 CI/CD·GitOps 파이프라인 구성·운영",
+            "공통 패키지 문서 사이트(Nextra), 설문 빌더 PoC, Playwright E2E, 통합테스트 시드 데이터 체계를 주도적으로 구축",
+            "AgentTeams 컨벤션과 에이전트 스킬(GraphQL 계약 전파, 코드젠, 테스트 증적 수집)로 AI 협업 워크플로우를 실무에 적용"
         ]
     },
     {

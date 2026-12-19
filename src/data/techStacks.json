@@ -27,9 +27,11 @@
         "skills": [
           "WPF",
           "WinForms",
-          "Windows Service"
+          "Windows Service",
+          "Electron"
         ],
         "projects": [
+          "AgentTeams",
           "NIR Data Gathering",
           "설비지능화 Platform",
           "건설사 ERP",
@@ -49,6 +51,7 @@
         ],
         "projects": [
           "AgentTeams",
+          "차세대 통합 플랫폼",
           "ISH Platform",
           "NIR Data Gathering",
           "PrinShare",
@@ -87,6 +90,7 @@
         ],
         "projects": [
           "AgentTeams",
+          "차세대 통합 플랫폼",
           "커뮤니티 콘텐츠 플랫폼",
           "ISH Platform",
           "NIR Data Gathering",
@@ -106,10 +110,13 @@
           "Fastify",
           "ASP.NET Core",
           "WebAPI",
-          "WCF"
+          "WCF",
+          "NestJS",
+          "GraphQL"
         ],
         "projects": [
           "AgentTeams",
+          "차세대 통합 플랫폼",
           "커뮤니티 콘텐츠 플랫폼",
           "ISH Platform",
           "설비지능화 Platform",
@@ -168,6 +175,7 @@
         ],
         "projects": [
           "AgentTeams",
+          "차세대 통합 플랫폼",
           "커뮤니티 콘텐츠 플랫폼",
           "ISH Platform",
           "NIR Data Gathering",
@@ -236,6 +244,7 @@
         ],
         "projects": [
           "AgentTeams",
+          "차세대 통합 플랫폼",
           "커뮤니티 콘텐츠 플랫폼",
           "레트로 카메라 서비스",
           "PrinShare",
@@ -247,9 +256,12 @@
       {
         "name": "Container",
         "skills": [
-          "Docker"
+          "Docker",
+          "Kubernetes",
+          "OpenTofu"
         ],
         "projects": [
+          "차세대 통합 플랫폼",
           "커뮤니티 콘텐츠 플랫폼",
           "ISH Platform"
         ]

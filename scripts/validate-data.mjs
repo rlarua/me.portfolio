@@ -10,8 +10,8 @@ const load = (name) => JSON.parse(readFileSync(resolve(dataDir, name), 'utf8'))
 const PROJECT_CATEGORIES = ['enterprise', 'mobile', 'ai']
 const ICON_TYPES = ['Layout', 'Server', 'Database', 'Smartphone', 'Cpu', 'Zap', 'Globe']
 const EXPECTED_COUNTS = {
-  featuredProjects: 10,
-  historyProjects: 29,
+  featuredProjects: 11,
+  historyProjects: 30,
   historyPhases: 4,
   stackCategories: 4,
   stackGroups: 15,

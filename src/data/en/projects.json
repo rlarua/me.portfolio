@@ -14,17 +14,54 @@
             "Prisma",
             "Tailwind CSS",
             "Node.js",
+            "Electron",
+            "Redis",
+            "MCP",
             "Cloudflare Pages",
             "Railway"
         ],
-        "description": "An orchestration platform for running AI coding agents as a team. It implements a human-in-the-loop architecture in which people start and review the work while AI handles the planning and execution in between. A monorepo of four workspaces: web dashboard, REST API, CLI, and Runner (daemon).",
+        "description": "An orchestration platform for running AI coding agents as a team. It implements a human-in-the-loop architecture in which people start and review the work while AI handles the planning and execution in between. A pnpm/Turborepo monorepo spanning a web dashboard and portal, REST API, CLI (with a built-in MCP server), Runner (daemon), Electron desktop app, docs site, and shared packages.",
         "category": "ai",
         "keyResults": [
-            "Designed the four-workspace monorepo (Web + API + CLI + Runner) and built the full stack solo",
+            "Designed a monorepo of seven workspaces (API, Web, Portal, CLI, Runner, Desktop, Docs) plus seven shared packages and built the full stack solo (3,900+ commits since Feb 2026)",
             "Built an AI agent task management system around a plan → execution → completion report lifecycle",
-            "Integrated multiple agent runners, including Claude Code, Codex, Gemini CLI, and OpenCode",
-            "Automated npm releases of the CLI (@agentteams/cli) and Runner (@agentteams/runner) packages",
-            "Handled data modeling and migrations on Supabase PostgreSQL with Prisma ORM"
+            "Integrated 10+ agent engines into the Runner, including Claude Code, Codex, OpenCode, Cursor CLI, Copilot CLI, and Antigravity",
+            "Embedded an MCP server in the CLI so agents read and write plans, conventions, and completion reports directly as tools",
+            "Added GitHub, GitLab, Bitbucket, Linear, and Sentry integrations along with code reviews, post-mortems, and runner schedules",
+            "Built an Electron desktop app for macOS/Windows, a bilingual (Korean/English) web app and portal, and a Nextra-based docs site",
+            "Automated npm releases of the CLI (@agentteams/cli) and Runner (@agentteams/runner) packages with continuous delivery",
+            "Operate a PostgreSQL data model of 90+ Prisma models and 270+ migrations, backed by 1,000+ test files for regression coverage"
+        ]
+    },
+    {
+        "id": 11,
+        "title": "Next-Generation Integrated Platform for a Medical Association",
+        "client": "Leading Korean medical professional association",
+        "period": "2026.03 - Present",
+        "tags": [
+            "TypeScript",
+            "NestJS",
+            "GraphQL",
+            "Next.js",
+            "React",
+            "PostgreSQL",
+            "MongoDB",
+            "Redis",
+            "Kubernetes",
+            "OpenTofu",
+            "AWS",
+            "Argo CD",
+            "Jenkins"
+        ],
+        "description": "A rebuild of a medical association's homepage and member portal, central admin, continuing education (LMS), license reporting, and surveys into one next-generation platform. It consists of a NestJS (Fastify) + GraphQL modular-monolith backend, multi-app Next.js frontends, and Kubernetes infrastructure on AWS; I work on both domain development and infrastructure (IaC, CI/CD).",
+        "category": "enterprise",
+        "keyResults": [
+            "Joined a 30+ engineer project rebuilding a Classic ASP + MS-SQL legacy system (about 2,300 ASP files) on NestJS and Next.js",
+            "Developed GraphQL APIs and admin/member screens for core domains: license reporting, continuing education (LMS), admin content, surveys, and dues",
+            "Built OIDC-based authentication integration and a shared MongoDB field-level encryption module",
+            "Single-handedly built the Kubernetes cluster (kops) on AWS and the OpenTofu IaC, and set up and operate Jenkins + Argo CD CI/CD and GitOps pipelines",
+            "Led the shared-package docs site (Nextra), a survey builder PoC, Playwright E2E tests, and the integration-test seed data scheme",
+            "Applied an AI collaboration workflow in production work using AgentTeams conventions and agent skills (GraphQL contract propagation, codegen, test evidence capture)"
         ]
     },
     {

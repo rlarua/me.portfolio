@@ -7,9 +7,17 @@
                 "title": "AgentTeams",
                 "client": "AI coding agent orchestration platform (personal project)",
                 "period": "2026.02~Present",
-                "desc": "An orchestration platform for running AI coding agents as a team - a monorepo of four workspaces: web dashboard, REST API, CLI, and Runner",
-                "tech": "TypeScript, Fastify, Next.js, React, PostgreSQL, Prisma, Cloudflare Pages, Railway",
+                "desc": "An orchestration platform for running AI coding agents as a team - a seven-workspace monorepo: web and portal, REST API, CLI (MCP), Runner, Electron desktop app, and docs site",
+                "tech": "TypeScript, Fastify, Next.js, React, Electron, PostgreSQL, Prisma, Redis, MCP, Cloudflare Pages, Railway",
                 "iconType": "Cpu"
+            },
+            {
+                "title": "Next-Generation Integrated Platform for a Medical Association",
+                "client": "Leading Korean medical professional association",
+                "period": "2026.03~Present",
+                "desc": "Rebuilding a legacy ASP system as a next-generation integrated platform on NestJS, GraphQL, and Next.js - license reporting, continuing education, and admin domain development, plus Kubernetes/OpenTofu infrastructure and CI/CD",
+                "tech": "TypeScript, NestJS, GraphQL, Next.js, React, PostgreSQL, MongoDB, Redis, Kubernetes(kops), OpenTofu, AWS, Jenkins, Argo CD",
+                "iconType": "Server"
             },
             {
                 "title": "Community Content Platform",

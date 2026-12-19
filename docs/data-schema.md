@@ -158,7 +158,7 @@
 npm run validate:data
 ```
 
-`scripts/validate-data.mjs`가 네 파일의 필수 필드, 허용 값(`category`, `iconType`, `icon`), 건수(주요 프로젝트 10 / 이력 26 / Phase 4 / 스택 카테고리 4 / 스택 그룹 14)를 검사합니다. 오류가 있으면 종료 코드 1로 끝납니다. `techStacks.json`의 프로젝트명이 어느 프로젝트 제목에도 포함되지 않으면 경고만 출력합니다.
+`scripts/validate-data.mjs`가 네 파일의 필수 필드, 허용 값(`category`, `iconType`, `icon`), 건수(주요 프로젝트 11 / 이력 30 / Phase 4 / 스택 카테고리 4 / 스택 그룹 15)를 검사합니다. 오류가 있으면 종료 코드 1로 끝납니다. `techStacks.json`의 프로젝트명이 어느 프로젝트 제목에도 포함되지 않으면 경고만 출력합니다.
 
 ---
 

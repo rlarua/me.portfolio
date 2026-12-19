@@ -7,9 +7,17 @@
                 "title": "AgentTeams",
                 "client": "AI 코딩 에이전트 오케스트레이션 플랫폼 (개인 프로젝트)",
                 "period": "2026.02~현재",
-                "desc": "AI 코딩 에이전트를 팀 단위로 운영하는 오케스트레이션 플랫폼 - Web 대시보드, REST API, CLI, Runner 4개 워크스페이스 모노레포 구성",
-                "tech": "TypeScript, Fastify, Next.js, React, PostgreSQL, Prisma, Cloudflare Pages, Railway",
+                "desc": "AI 코딩 에이전트를 팀 단위로 운영하는 오케스트레이션 플랫폼 - Web·포털, REST API, CLI(MCP), Runner, Electron 데스크톱 앱, 문서 사이트 7개 워크스페이스 모노레포 구성",
+                "tech": "TypeScript, Fastify, Next.js, React, Electron, PostgreSQL, Prisma, Redis, MCP, Cloudflare Pages, Railway",
                 "iconType": "Cpu"
+            },
+            {
+                "title": "의료인 단체 차세대 통합 플랫폼",
+                "client": "국내 대표 의료인 단체",
+                "period": "2026.03~현재",
+                "desc": "레거시 ASP 시스템을 NestJS·GraphQL·Next.js 기반 차세대 통합 플랫폼으로 재구축 - 면허신고·연수교육·관리자 도메인 개발, Kubernetes·OpenTofu 인프라 및 CI/CD 구축",
+                "tech": "TypeScript, NestJS, GraphQL, Next.js, React, PostgreSQL, MongoDB, Redis, Kubernetes(kops), OpenTofu, AWS, Jenkins, Argo CD",
+                "iconType": "Server"
             },
             {
                 "title": "커뮤니티 콘텐츠 플랫폼",
