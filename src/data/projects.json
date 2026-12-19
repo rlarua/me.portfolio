@@ -37,7 +37,7 @@
         "id": 11,
         "title": "의료인 단체 차세대 통합 플랫폼",
         "client": "국내 대표 의료인 단체",
-        "period": "2026.03 - 현재",
+        "period": "2026.06 - 현재",
         "tags": [
             "TypeScript",
             "NestJS",
@@ -53,10 +53,11 @@
             "Argo CD",
             "Jenkins"
         ],
-        "description": "의료인 단체의 홈페이지·회원 포털, 중앙 관리자, 연수교육(LMS), 면허신고, 설문 등을 하나로 통합하는 차세대 플랫폼 재구축 프로젝트. NestJS(Fastify)·GraphQL 모듈러 모놀리스 백엔드와 Next.js 멀티 앱 프론트엔드, AWS 상의 Kubernetes 인프라로 구성되며, 도메인 개발과 인프라(IaC·CI/CD) 구축을 함께 담당.",
+        "description": "의료인 단체의 홈페이지·회원 포털, 중앙 관리자, 연수교육(LMS), 면허신고, 설문 등을 하나로 통합하는 차세대 플랫폼 재구축 프로젝트. NestJS(Fastify)·GraphQL 모듈러 모놀리스 백엔드와 Next.js 멀티 앱 프론트엔드, AWS 상의 Kubernetes 인프라로 구성되며, 프로젝트 중반에 AA 역할을 이어받아 구조 정비와 안정화를 이끌고, 도메인 개발과 인프라(IaC·CI/CD) 구축을 함께 담당.",
         "category": "enterprise",
         "keyResults": [
-            "Classic ASP·MS-SQL 기반 레거시(ASP 파일 2,300여 개)를 NestJS·Next.js 기반으로 재구축하는 30명+ 규모 프로젝트에 참여",
+            "Classic ASP·MS-SQL 기반 레거시(ASP 파일 2,300여 개)를 NestJS·Next.js 기반으로 재구축하는 30명+ 규모 프로젝트에 중반 합류",
+            "진행 중이던 프로젝트의 AA 역할을 인계받아, 초기 설계에서 누적된 구조적 과제를 진단하고 공유 엔티티 계층 재배치·공통 모듈화·조회 쿼리 성능 개선으로 개발 기반을 안정화",
             "면허신고, 연수교육(LMS), 관리자 콘텐츠, 설문, 회비 등 핵심 도메인의 GraphQL API와 관리자·회원 화면 개발",
             "OIDC 기반 인증 연동과 MongoDB 필드 수준 암호화 공통 모듈 개발",
             "AWS 상의 Kubernetes 클러스터(kops)와 OpenTofu IaC를 단독 구축하고, Jenkins·Argo CD 기반 CI/CD·GitOps 파이프라인 구성·운영",

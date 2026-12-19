@@ -37,7 +37,7 @@
         "id": 11,
         "title": "Next-Generation Integrated Platform for a Medical Association",
         "client": "Leading Korean medical professional association",
-        "period": "2026.03 - Present",
+        "period": "2026.06 - Present",
         "tags": [
             "TypeScript",
             "NestJS",
@@ -53,10 +53,11 @@
             "Argo CD",
             "Jenkins"
         ],
-        "description": "A rebuild of a medical association's homepage and member portal, central admin, continuing education (LMS), license reporting, and surveys into one next-generation platform. It consists of a NestJS (Fastify) + GraphQL modular-monolith backend, multi-app Next.js frontends, and Kubernetes infrastructure on AWS; I work on both domain development and infrastructure (IaC, CI/CD).",
+        "description": "A rebuild of a medical association's homepage and member portal, central admin, continuing education (LMS), license reporting, and surveys into one next-generation platform. It consists of a NestJS (Fastify) + GraphQL modular-monolith backend, multi-app Next.js frontends, and Kubernetes infrastructure on AWS; I took over the application architect (AA) role mid-project, leading structural cleanup and stabilization alongside domain development and infrastructure (IaC, CI/CD).",
         "category": "enterprise",
         "keyResults": [
-            "Joined a 30+ engineer project rebuilding a Classic ASP + MS-SQL legacy system (about 2,300 ASP files) on NestJS and Next.js",
+            "Joined mid-project a 30+ engineer effort rebuilding a Classic ASP + MS-SQL legacy system (about 2,300 ASP files) on NestJS and Next.js",
+            "Inherited the application architect (AA) role on an in-flight project, diagnosed structural issues accumulated from the early design, and stabilized the development foundation by reorganizing shared entity layers, consolidating common modules, and tuning query performance",
             "Developed GraphQL APIs and admin/member screens for core domains: license reporting, continuing education (LMS), admin content, surveys, and dues",
             "Built OIDC-based authentication integration and a shared MongoDB field-level encryption module",
             "Single-handedly built the Kubernetes cluster (kops) on AWS and the OpenTofu IaC, and set up and operate Jenkins + Argo CD CI/CD and GitOps pipelines",

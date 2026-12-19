@@ -14,8 +14,8 @@
             {
                 "title": "Next-Generation Integrated Platform for a Medical Association",
                 "client": "Leading Korean medical professional association",
-                "period": "2026.03~Present",
-                "desc": "Rebuilding a legacy ASP system as a next-generation integrated platform on NestJS, GraphQL, and Next.js - license reporting, continuing education, and admin domain development, plus Kubernetes/OpenTofu infrastructure and CI/CD",
+                "period": "2026.06~Present",
+                "desc": "Rebuilding a legacy ASP system as a next-generation integrated platform on NestJS, GraphQL, and Next.js - took over the AA role mid-project for structural cleanup and stabilization, with license reporting, continuing education, and admin domain development plus Kubernetes/OpenTofu infrastructure and CI/CD",
                 "tech": "TypeScript, NestJS, GraphQL, Next.js, React, PostgreSQL, MongoDB, Redis, Kubernetes(kops), OpenTofu, AWS, Jenkins, Argo CD",
                 "iconType": "Server"
             },
