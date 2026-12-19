@@ -86,6 +86,16 @@
                 "src": "/images/projects/ish-dynamic-routing.png",
                 "caption": "Dynamic Routing & Code Splitting Flow",
                 "description": "To reduce initial bundle load in a menu-heavy enterprise web app, pages are auto-discovered via require.context and lazy-loaded on demand with React.lazy and Suspense."
+            },
+            {
+                "src": "/images/projects/ish-term-search.png",
+                "caption": "Semantic Term Search Screen (Industry Classification Tree)",
+                "description": "A metadata lookup screen where terms are browsed through the standard industry classification tree, with the selected term's data type, unit, version, and status shown in the side panel."
+            },
+            {
+                "src": "/images/projects/ish-term-register.png",
+                "caption": "Term Registration (Semantic ID) Screen — Multilingual Term Composition",
+                "description": "Terms are composed from words and domains and registered with per-language names and descriptions, so multilingual metadata mappable to global standards (CDD/ecl@ss) is managed on a single screen."
             }
         ]
     },
@@ -118,6 +128,11 @@
                 "src": "/images/projects/nir-class-diagram.png",
                 "caption": "NIR Data Gathering Class Diagram",
                 "description": "Decouples hardware communication (ModbusProvider) and DB persistence (RDBProvider) from the UI (MainWindow) so new tank or product scenarios can be added without touching device logic."
+            },
+            {
+                "src": "/images/projects/nir-history-screen.png",
+                "caption": "NIR Data History Screen (High-Contrast Industrial UI)",
+                "description": "A high-contrast industrial UI designed in-house for on-site readability, used to look up automatically collected analysis readings by product, batch, and tank."
             }
         ]
     },
@@ -147,6 +162,16 @@
                 "src": "/images/projects/equipment-architecture.png",
                 "caption": "Global–Local Distributed Equipment Intelligence Platform Architecture",
                 "description": "To handle 4M+ hourly time-series, alarm, and video events across 100 devices without data loss, edge nodes normalize and persist locally to TSDB before asynchronously syncing to the central server via MQTT/FTP."
+            },
+            {
+                "src": "/images/projects/equipment-global-monitoring.png",
+                "caption": "Global Equipment Monitoring Screen (Worst/Best Machines · Alarm List)",
+                "description": "An integrated monitoring view that lays out every machine's status alongside worst/best machine rankings and the unconfirmed alarm list, so abnormal equipment can be found and handled quickly."
+            },
+            {
+                "src": "/images/projects/equipment-local-middleware.png",
+                "caption": "Local Middleware Service Monitoring UI (MQTT-based Collection & Transfer)",
+                "description": "An operations UI showing the local middleware's service status, connected clients, live receive counts per data type, alarm events, and communication logs at a glance."
             }
         ]
     },
@@ -215,6 +240,11 @@
                 "src": "/images/projects/retro-camera-filter-curve.png",
                 "caption": "Film Aging & Soup Filter Calibration Curves (up to 90 days)",
                 "description": "Mathematically models non-linear Aging and Soup calibration curves over a 90-day window to recreate the color shift of real analog film developing over time."
+            },
+            {
+                "src": "/images/projects/retro-camera-filter-table.png",
+                "caption": "Soup & Aging Filter Calibration Table by Development Time",
+                "description": "A table of Soup and Aging calibration values computed per elapsed interval over a 90-day film aging window — the figures behind the filter calibration curves."
             }
         ]
     },
@@ -248,6 +278,11 @@
                 "src": "/images/projects/prinshare-parallel-sequence.png",
                 "caption": "Parallel Upload-Time Image Analysis Sequence Diagram",
                 "description": "Runs label, face, text, and celebrity detection asynchronously in parallel as soon as 24 photos are uploaded, eliminating wait times when users submit print orders."
+            },
+            {
+                "src": "/images/projects/prinshare-ad-matching-flow.png",
+                "caption": "Ad Matching Algorithm Flowchart (Keyword/Person Analysis → Location-Based 1st → 2nd Matching)",
+                "description": "Defines the full matching process: keyword and person analysis results that pass the confidence threshold are staged, then run through location-based first-pass matching and condition/weight-based second-pass matching, falling back to default ads on failure."
             }
         ]
     },
@@ -280,6 +315,11 @@
                 "src": "/images/projects/b9-streaming-architecture.png",
                 "caption": "RTMP/HLS Live Streaming, Commerce & Chat Distributed Architecture",
                 "description": "Isolates live streaming (Nimble Streamer RTMP Origin–Edge + CDN HLS), real-time chat (Node.js/MongoDB/Redis), commerce APIs (L4 load-balanced), and DVR recording (FFMPEG) into independent services to contain traffic spikes and faults."
+            },
+            {
+                "src": "/images/projects/b9-service-topology.png",
+                "caption": "Chat · Media · Shop Service Topology",
+                "description": "A service-level topology that splits Chat, Media (RTMP Origin–Edge, DVR), and Shop into independent zones connected through Traffic Manager and load balancing."
             }
         ]
     },
@@ -311,6 +351,11 @@
                 "src": "/images/projects/wim-event-model.png",
                 "caption": "Device Event Model (Message / Exception Handling)",
                 "description": "Standardizes all device messages and faults under a unified Event contract (MessageArgs/ExceptionArgs) so hardware communication errors never halt a 24/365 public infrastructure system."
+            },
+            {
+                "src": "/images/projects/wim-operation-screen.jpg",
+                "caption": "Operations Software at the Quality/Performance Evaluation Test Site",
+                "description": "The operations software running at the quality and performance evaluation test site, showing the vehicle capture, judgment result, and measurement history in real time."
             }
         ]
     }

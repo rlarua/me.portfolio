@@ -86,6 +86,16 @@
                 "src": "/images/projects/ish-dynamic-routing.png",
                 "caption": "Dynamic Routing & Code Splitting Flow",
                 "description": "메뉴가 많은 엔터프라이즈 웹의 초기 로딩 지연을 줄이기 위해, require.context와 React.lazy/Suspense로 페이지 컴포넌트를 자동 스캔하고 요청 시점에만 지연 로딩하도록 구성했습니다."
+            },
+            {
+                "src": "/images/projects/ish-term-search.png",
+                "caption": "Semantic 용어 검색 화면 (산업분류 트리 탐색)",
+                "description": "표준 산업분류 트리에서 용어를 탐색하고, 선택한 용어의 데이터타입·단위·버전·상태 등 기준 정보를 우측 패널에서 바로 확인할 수 있게 구성한 메타데이터 조회 화면입니다."
+            },
+            {
+                "src": "/images/projects/ish-term-register.png",
+                "caption": "용어 등록(Semantic ID) 화면 — 다국어 용어 구성",
+                "description": "단어·도메인을 조합해 용어를 구성하고 언어별 용어명과 설명을 함께 등록하도록 설계해, 글로벌 표준(CDD/ecl@ss)에 매핑 가능한 다국어 메타데이터를 한 화면에서 관리할 수 있습니다."
             }
         ]
     },
@@ -118,6 +128,11 @@
                 "src": "/images/projects/nir-class-diagram.png",
                 "caption": "NIR Data Gathering 클래스 다이어그램",
                 "description": "하드웨어 통신(ModbusProvider)과 DB 영속화(RDBProvider)를 UI(MainWindow)에서 분리해, 공정별 탱크·제품 시나리오가 추가되어도 통신 로직을 건드리지 않고 확장할 수 있게 설계했습니다."
+            },
+            {
+                "src": "/images/projects/nir-history-screen.png",
+                "caption": "NIR 데이터 이력 조회 화면 (High-Contrast 산업용 UI)",
+                "description": "현장 가독성을 고려해 직접 설계한 High-Contrast 산업용 UI로, 제품·차수·탱크 조건별로 자동 수집된 분석값 이력을 조회하는 화면입니다."
             }
         ]
     },
@@ -147,6 +162,16 @@
                 "src": "/images/projects/equipment-architecture.png",
                 "caption": "Global–Local 분산 수집 기반 설비지능화 플랫폼 아키텍처",
                 "description": "장비 100대에서 발생하는 시간당 400만+ 시계열·알람·영상 이벤트를 유실 없이 처리하기 위해, 현장(Local)에서 먼저 정규화·로컬 TSDB 적재 후 MQTT/FTP로 중앙(Global) 서버와 비동기 동기화하는 분산 구조를 설계했습니다."
+            },
+            {
+                "src": "/images/projects/equipment-global-monitoring.png",
+                "caption": "Global 설비 모니터링 화면 (Worst/Best 설비 · 알람 목록)",
+                "description": "전체 설비 상태를 한 화면에 배치하고 Worst/Best 설비 순위와 미확인 알람 목록을 함께 보여 주어, 이상 설비를 빠르게 찾아 대응할 수 있도록 설계한 통합 관제 화면입니다."
+            },
+            {
+                "src": "/images/projects/equipment-local-middleware.png",
+                "caption": "Local 미들웨어 서비스 모니터링 UI (MQTT 기반 수집·전송)",
+                "description": "Local 미들웨어의 서비스 구동 상태, 접속 클라이언트 수, 데이터 타입별 실시간 수신 건수와 알람 이벤트, 통신 로그를 한눈에 확인하는 운영용 UI입니다."
             }
         ]
     },
@@ -215,6 +240,11 @@
                 "src": "/images/projects/retro-camera-filter-curve.png",
                 "caption": "필름 현상 시점(최대 90일)에 따른 에이징·Soup 필터 보정값 곡선",
                 "description": "실제 아날로그 필름이 시간이 지날수록 변색되는 감성을 수학적으로 재현하기 위해, 최대 90일 구간에서 비선형 Aging·Soup 보정 곡선을 직접 모델링해 필터 파라미터에 반영했습니다."
+            },
+            {
+                "src": "/images/projects/retro-camera-filter-table.png",
+                "caption": "필름 현상 시점별 Soup·Aging 필터 보정값 표",
+                "description": "최대 90일 필름 에이징을 기준으로 경과 구간별 Soup·Aging 보정값을 산출한 표로, 필터 보정 곡선의 근거가 되는 수치입니다."
             }
         ]
     },
@@ -248,6 +278,11 @@
                 "src": "/images/projects/prinshare-parallel-sequence.png",
                 "caption": "업로드 단계 병렬 이미지 분석 시퀀스 다이어그램",
                 "description": "사진 24장을 업로드하는 즉시 라벨·얼굴·텍스트·유명인 인식을 비동기 병렬 처리로 선행 실행해, 사용자가 인화를 신청할 때 대기 시간 없이 즉시 광고 매칭이 완료되도록 개선한 흐름입니다."
+            },
+            {
+                "src": "/images/projects/prinshare-ad-matching-flow.png",
+                "caption": "광고 매칭 알고리즘 흐름도 (키워드·인물 분석 → 위치 기반 1차 → 2차 매칭)",
+                "description": "검출 신뢰도 기준을 통과한 키워드·인물 분석 결과를 임시 저장한 뒤, 위치 기반 1차 매칭과 조건·가중치 기반 2차 매칭을 거쳐 실패 시 기본 광고로 이어지는 전체 매칭 프로세스를 정의한 흐름도입니다."
             }
         ]
     },
@@ -280,6 +315,11 @@
                 "src": "/images/projects/b9-streaming-architecture.png",
                 "caption": "RTMP/HLS 실시간 스트리밍 & 커머스·채팅 분산 서비스 아키텍처",
                 "description": "라이브 방송(Nimble Streamer RTMP Origin–Edge + CDN HLS), 실시간 채팅(Node.js/MongoDB/Redis), 커머스 API(L4 부하분산), DVR 녹화(FFMPEG)를 독립 서비스로 분리해 동시 접속 트래픽과 장애 전파를 격리한 구조입니다."
+            },
+            {
+                "src": "/images/projects/b9-service-topology.png",
+                "caption": "Chat · Media · Shop 서비스 구성도",
+                "description": "Chat, Media(RTMP Origin–Edge·DVR), Shop 서비스를 각각 독립된 영역으로 나누고 Traffic Manager와 부하 분산으로 연결한 서비스 단위 구성도입니다."
             }
         ]
     },
@@ -311,6 +351,11 @@
                 "src": "/images/projects/wim-event-model.png",
                 "caption": "Device Event Model (Message / Exception Handling)",
                 "description": "24/365 무중단 공공 인프라에서 장비 통신 오류나 예외가 전체 시스템을 멈추지 않도록, 모든 장치 메시지·예외를 표준 Event 계약(MessageArgs/ExceptionArgs)으로 통합 처리하도록 설계했습니다."
+            },
+            {
+                "src": "/images/projects/wim-operation-screen.jpg",
+                "caption": "품질·성능 평가시험 현장의 운영 SW 화면",
+                "description": "품질·성능 평가시험 현장에서 차량 계측 영상과 판정 결과, 계측 이력이 실시간으로 표시되고 있는 운영 소프트웨어 화면입니다."
             }
         ]
     }
