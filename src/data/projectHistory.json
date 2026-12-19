@@ -15,7 +15,7 @@
                 "title": "의료인 단체 차세대 통합 플랫폼",
                 "client": "국내 대표 의료인 단체",
                 "period": "2026.06~현재",
-                "desc": "레거시 ASP 시스템을 NestJS·GraphQL·Next.js 기반 차세대 통합 플랫폼으로 재구축 - 프로젝트 중반 AA 인계 후 구조 정비·안정화, 면허신고·연수교육·관리자 도메인 개발, Kubernetes·OpenTofu 인프라 및 CI/CD 구축",
+                "desc": "레거시 ASP 시스템을 NestJS·GraphQL·Next.js 기반 차세대 통합 플랫폼으로 재구축 - 프로젝트 중반 AA 인계 후 초기 설계 결함 수습·구조 재정비, 면허신고·연수교육·관리자 도메인 개발, Kubernetes·OpenTofu 인프라 및 CI/CD 구축",
                 "tech": "TypeScript, NestJS, GraphQL, Next.js, React, PostgreSQL, MongoDB, Redis, Kubernetes(kops), OpenTofu, AWS, Jenkins, Argo CD",
                 "iconType": "Server"
             },
